@@ -50,7 +50,7 @@
 #trKey{display:flex;flex-wrap:wrap;gap:15px;margin-top:10px;font-size:13px;color:var(--dim)}#trKey span{display:flex;align-items:center;gap:4px}#trKey img{width:30px;height:24px;object-fit:contain}
 #trChart{margin:18px 2px}.trTrackRow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:6px 0}.trTrack{position:relative;display:flex;height:27px;border:1px solid var(--line);border-radius:4px;overflow:hidden}.trTrack i{flex:1;background:#f1f1ed;border-right:1px solid #d1d8c9}.trTrack i.done{background:#e1edd7}.trTrack em{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--forest)}
 .trAxis{display:flex;justify-content:space-between;font:12px system-ui;color:var(--dim)}.trScroll{overflow:auto}#trTable{min-width:0}#trTable caption{text-align:left;font-size:14px;font-weight:650}#trTable th:first-child{width:27%}
-.trPrompt{display:block;margin:16px 0 6px;font-size:14px;font-weight:650}#trNote{width:100%;padding:9px;border:1px solid var(--line);background:#fffef8;border-radius:7px;font:inherit;color:inherit}#trResetDialog{width:min(440px,92vw)}
+#trResetDialog{width:min(440px,92vw)}
 @media(max-width:720px){.trWork{padding:12px}.trMessage{align-items:flex-start;flex-direction:column;gap:3px}.trColumns{grid-template-columns:1fr;gap:12px}#trSegments{grid-template-columns:repeat(3,1fr)}.trStake{font-size:11px;padding:5px}#trEnd{left:90%}#trKey{gap:9px}.trTrackRow{grid-template-columns:65px minmax(0,1fr)}#trMap{height:170px}#trReset{font-size:12px}}
 .trTaxon{display:flex;gap:8px;align-items:center;background:#fffef8;border:1px solid #d2d9cb;border-radius:8px;padding:6px 8px;min-height:42px;cursor:pointer;font-size:14px;font-weight:600}.trTaxon:has(input:checked){border-color:var(--forest);background:#e4efd9}.trTaxon img{width:36px;height:30px;object-fit:contain}.trTaxon input{accent-color:var(--forest);width:17px;height:17px;flex:none}.trPad #trChoices{display:grid;gap:5px}.trFootnote{margin-top:8px}#trLoupe{width:min(360px,92vw)}#trLoupeImg{display:block;width:100%;height:170px;object-fit:contain;margin:12px auto}#trPrevious summary{cursor:pointer;font-weight:bold}#trPrevContent{overflow-x:auto}.trPresence{margin:12px 0;width:100%;min-width:560px;border-collapse:separate;border-spacing:2px;text-align:center}.trPresence th,.trPresence td{padding:7px 3px;text-align:center;font-size:13px}.trPresence tbody th{text-align:left}.trPresence th:first-child{font-weight:700}.trPresence caption{text-align:left;font-weight:650;color:var(--dim);font-size:13px;margin-bottom:5px}.trPresence .seen{background:#d7e9cb;color:#244929;font-weight:700}.trPresence .absent{background:#f3f2e8;color:#475447}.trPresence .pending{background:#f8f8f3;color:#77796f}.trPresence thead th{background:#ecf0e3}.trPresence tbody th{position:sticky;left:0;background:var(--white)}.trAnimal{cursor:zoom-in}
 .trEntry{border-radius:8px}.trCount{display:flex;align-items:center;gap:7px;padding:6px 8px 4px 32px;font-size:14px}.trCount input{width:72px;min-height:35px;padding:4px 7px;background:#fffef8;border:1px solid #a5b6a4;border-radius:5px}.trCount input[aria-invalid=true]{border:2px solid #a9462d;background:#fbeee8}.trPresence .trCountBar{height:4px;display:block;background:#628153;border-radius:3px;margin:4px 0 0}
@@ -72,6 +72,15 @@
 <section id="book" hidden><div class="title"><div class="kicker"><i></i>生態實地考察 ／ 野外筆記</div><h1>採樣紀錄</h1><p>查看每個樣方的觀察數據，並比較三個小區的生物分布。</p></div><div class="card note"><div class="bookhead"><h2>紅樹林泥灘</h2><select id="sessions" aria-label="選擇考察紀錄"></select></div><div id="records"></div><div class="bookActions"><button class="primary" id="returnField">返回實地考察</button><button class="secondary" hidden id="newSurvey">開始另一次考察</button></div></div></section>
 <section id="transect" hidden>
  <div class="title"><div class="kicker"><i></i>生態實地考察 ／ 連續樣線法</div><h1>紅樹林樣線調查</h1><p>由近海走向近陸，觀察每段樣繩接觸了哪些生物，比較三種生境的物種組合。</p></div>
+ <section id="trOrientation" class="card trWork" hidden>
+  <h2>你會怎樣鋪設樣線？</h2>
+  <p>觀察下圖。要比較由近海至近陸的生物分布，樣線應該怎樣放？</p>
+  <div role="group" aria-label="選擇樣線方向" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+    <button type="button" class="secondary" id="trVertical">直放（由上至下）</button>
+    <button type="button" class="secondary" id="trHorizontal">橫放（由左至右）</button>
+  </div>
+  <p id="trOrientationFeedback" role="status"></p>
+ </section>
  <section class="card"><div class="cardhead"><h2>鋪設樣線</h2><button class="secondary" id="trReset">重置樣線</button></div>
   <div id="trMap"><img id="trAerial" alt="俯視示意圖，由左側海水和近岸泥灘，過渡至右側的紅樹植被。"><div id="trOverviewLine"></div><span id="trMapPosition" hidden></span><button class="trStake" id="trStart">起點 · 0 m</button><button class="trStake" id="trEnd">終點 · 12 m</button></div>
   <div class="trMessage"><strong id="trMapStep"></strong><span id="trMapHint"></span></div>
@@ -88,7 +97,6 @@
  <section id="trResults" class="card trWork" hidden><div class="trHeading"><div><div class="kicker">考察結果</div><h2>沿樣線的生物分布</h2></div></div>
   <p class="trSmall">每列是一類生物，每欄是一段 2 m 樣線。數字和色條顯示已核對的個體數。「未見」表示該段樣繩沒有接觸到這類生物。</p>
   <div class="trScroll" id="trMatrix"></div>
-  <label class="trPrompt" for="trNote">比較近海和近陸的兩個線段：哪類生物只在其中一段出現？再找出一類在相鄰生境都曾出現的生物，寫下線段作為證據。</label><textarea id="trNote" rows="2" placeholder="例如：在＿＿ m 一段見到＿＿，但在＿＿ m 一段未見……"></textarea>
   <p class="trSmall trFootnote">這條樣線的分布屬教學模擬。圖鑑包括可辨認的物種，以及按外形辨認的螺類和幼苗。</p>
  </section>
  <details id="trPrevious" class="card trWork" hidden><summary>查看舊版樣線紀錄</summary><div id="trPrevContent"></div></details>
@@ -473,7 +481,7 @@ const trLength=2; // metres per contiguous observation window
 function newTransect(){
   return {v:2,seed:Math.floor(Math.random()*4294967296),stage:0,index:0,
     present:Array.from({length:trSegmentCount},()=>[]),saved:Array(trSegmentCount).fill(false),
-    counts:Array.from({length:trSegmentCount},()=>({})),counted:Array(trSegmentCount).fill(false),note:""};
+    counts:Array.from({length:trSegmentCount},()=>({})),counted:Array(trSegmentCount).fill(false),orientationChosen:false};
 }
 function loadTransect(){
   try{
@@ -482,8 +490,7 @@ function loadTransect(){
       Number.isInteger(data.index) && data.index>=0 && data.index<trSegmentCount &&
       Array.isArray(data.saved) && data.saved.length===trSegmentCount &&
       Array.isArray(data.present) && data.present.length===trSegmentCount &&
-      data.present.every(list=>Array.isArray(list)&&list.every(k=>Number.isInteger(k)&&k>=0&&k<trTaxa.length)) &&
-      typeof data.note==="string"){
+      data.present.every(list=>Array.isArray(list)&&list.every(k=>Number.isInteger(k)&&k>=0&&k<trTaxa.length))){
       data.counts ??= Array.from({length:trSegmentCount},()=>({}));
       data.counted ??= Array(trSegmentCount).fill(false);
       return data;
@@ -519,10 +526,16 @@ function trFeedback(message,isError=false){
 }
 function renderTransect(){
   const {stage,index,saved}=trState;
-  $("trStart").disabled=stage!==0;$("trEnd").disabled=stage!==1;
+  const needsOrientation=stage===0 && !trState.orientationChosen;
+  $("trOrientation").hidden=!needsOrientation;
+  $("trStart").disabled=stage!==0 || needsOrientation;$("trEnd").disabled=stage!==1;
   $("trMap").classList.toggle("laid",stage===2);
   $("trMapStep").textContent=["先固定近海端","拉直樣繩","樣線已鋪設"][stage];
   $("trMapHint").textContent=["按近海泥灘上的「起點」，把樣繩固定在 0 m。","按近陸植被旁的「終點」，把樣繩由海向陸拉直至 12 m。","沿同一條 12 m 樣線逐段觀察，每段長 2 m。"][stage];
+  if(needsOrientation){
+    $("trMapStep").textContent="先選擇樣線方向";
+    $("trMapHint").textContent="觀察圖中的海水、泥灘和紅樹植被分布。";
+  }
   $("trWork").hidden=stage!==2;$("trResults").hidden=stage!==2;$("trMapPosition").hidden=stage!==2;
   if(stage!==2)return;
   $("trMapPosition").style.left=(19+(index+.5)*12)+"%";
@@ -624,15 +637,15 @@ function presenceTable(taxa,saved,present,counts,counted){
   return t;
 }
 function renderTrResults(){
-  $("trMatrix").replaceChildren(presenceTable(trTaxa,trState.saved,trState.present,trState.counts,trState.counted));$("trNote").value=trState.note;
+  $("trMatrix").replaceChildren(presenceTable(trTaxa,trState.saved,trState.present,trState.counts,trState.counted));
 }
 function showLegacyTransect(){
   let old;
   try{old=JSON.parse(localStorage.getItem("hk-mangrove-transect.v1"));}catch{return;}
-  if(old?.v!==1 || !Array.isArray(old.saved) || !Array.isArray(old.choices) || (!old.saved.some(Boolean)&&!old.note))return;
+  if(old?.v!==1 || !Array.isArray(old.saved) || !Array.isArray(old.choices) || !old.saved.some(Boolean))return;
   const content=$("trPrevContent"),present=old.choices.map(choice=>Object.values(choice));
   content.append(element("p","trSmall","下表整理上次考察已儲存的三類生物。"),presenceTable(species,old.saved,present));
-  if(old.note)content.append(element("p","trSmall","觀察筆記："+old.note));
+  
   $("trPrevious").hidden=false;
 }
 $("trTab").onclick=()=>switchTab(false,true);
@@ -642,6 +655,17 @@ showLegacyTransect();
 for(let i=0;i<trSegmentCount;i++){
   const b=element("button");b.onclick=()=>{trState.index=i;saveTransect();renderTransect();};$("trSegments").append(b);
 }
+$("trVertical").onclick=()=>{
+  $("trOrientationFeedback").textContent="再試一次。沿圖中的上下方向放，樣線會留在同一帶。試找一個能穿過不同生境的方向。";
+};
+$("trHorizontal").onclick=()=>{
+  trState.orientationChosen=true;
+  $("trOrientationFeedback").textContent="";
+  saveTransect();renderTransect();
+  $("trMapStep").textContent="答對了！先固定近海端";
+  $("trMapHint").textContent="橫放可由近海穿過泥灘到近陸植被。按「起點」把樣繩固定在 0 m。";
+  $("trStart").focus();
+};
 $("trStart").onclick=()=>{trState.stage=1;saveTransect();renderTransect();$("trEnd").focus();};
 $("trEnd").onclick=()=>{trState.stage=2;saveTransect();renderTransect();$("trWork").scrollIntoView({block:"start"});$("trSegments").children[0].focus({preventScroll:true});};
 $("trSave").onclick=checkTransect;
@@ -650,9 +674,8 @@ $("trNext").onclick=()=>{
   if(next===undefined){$("trResults").scrollIntoView({block:"start"});return;}
   trState.index=next;saveTransect();renderTransect();$("trWork").scrollIntoView({block:"start"});
 };
-$("trNote").oninput=()=>{trState.note=$("trNote").value;saveTransect();};
 $("trReset").onclick=()=>$("trResetDialog").showModal();$("trCancel").onclick=()=>$("trResetDialog").close();
-$("trConfirm").onclick=()=>{trState=newTransect();saveTransect();$("trResetDialog").close();renderTransect();$("trStart").focus();};
+$("trConfirm").onclick=()=>{trState=newTransect();saveTransect();$("trResetDialog").close();renderTransect();$("trOrientationFeedback").textContent="";$("trVertical").focus();};
 if(location.hash==="#transect")switchTab(false,true);
 else if(location.hash==="#quadrat-records")switchTab(true);
 </script></body></html>

@@ -26,12 +26,12 @@
 
 #trMap{height:clamp(180px,28vw,390px);position:relative;isolation:isolate;background:#a8afa1;overflow:hidden}
 #trAerial{display:block;width:100%;height:100%;object-fit:fill}
-#trOverviewLine{position:absolute;left:19%;right:9%;top:52%;height:3px;border-top:2px dashed #fff9dc;filter:drop-shadow(0 1px 2px #243726)}
-#trMap.laid #trOverviewLine{border-top:4px solid #ffe393}
-.trStake{position:absolute;top:52%;transform:translate(-50%,-100%);padding:7px 12px;margin-top:-8px;border-radius:7px;color:white;background:#254f3d;border:1px solid #f3f1d6;font-size:14px;font-weight:700;white-space:nowrap}
-.trStake:after{content:"";position:absolute;top:100%;left:50%;height:9px;border-left:2px solid #fff8df}
-.trStake:disabled{opacity:1;cursor:default;background:#384b40dd}.trStake:enabled{outline:3px solid #dbee9d;outline-offset:2px}
-#trStart{left:19%}#trEnd{left:91%}#trMapPosition{position:absolute;top:52%;width:16px;height:16px;border:3px solid white;border-radius:50%;background:#ce8237;transform:translate(-50%,-45%);box-shadow:0 1px 5px #243726}
+
+
+
+
+
+#trRope,#trPickPoint{position:absolute;inset:0;width:100%;height:100%}#trRope{pointer-events:none}#trOverviewLine{stroke:#ffe393;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 2px #243726)}#trPickPoint{background:transparent;cursor:crosshair}#trPickPoint:hover{filter:none}#trPickPoint:focus-visible{outline-offset:-4px}.trPoint,#trKeyboardPoint{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.trPoint{display:grid;place-items:center;min-width:28px;padding:3px 5px;border:2px solid #fff8df;border-radius:20px;color:white;background:#254f3d;font-size:12px;font-weight:700;white-space:nowrap}#trKeyboardPoint{width:20px;height:20px;border:2px dashed white;border-radius:50%;box-shadow:0 0 0 2px #243726;display:none}#trMap:focus-within #trKeyboardPoint{display:block}.trVisuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#trMapPosition{position:absolute;top:52%;width:16px;height:16px;border:3px solid white;border-radius:50%;background:#ce8237;transform:translate(-50%,-45%);box-shadow:0 1px 5px #243726}
 .trMessage,.trHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.trMessage{justify-content:flex-start;padding:13px 18px}.trMessage span,.trSmall,.trRule{color:var(--dim);font-size:14px}.trMessage strong{font-size:15px}
 .trWork{margin:16px 0;padding:20px}.trHeading{margin-bottom:12px}.trHeading h2{margin:3px 0}.trHeading .status{white-space:nowrap}
 #trSegments{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:15px}
@@ -51,7 +51,7 @@
 #trChart{margin:18px 2px}.trTrackRow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:6px 0}.trTrack{position:relative;display:flex;height:27px;border:1px solid var(--line);border-radius:4px;overflow:hidden}.trTrack i{flex:1;background:#f1f1ed;border-right:1px solid #d1d8c9}.trTrack i.done{background:#e1edd7}.trTrack em{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--forest)}
 .trAxis{display:flex;justify-content:space-between;font:12px system-ui;color:var(--dim)}.trScroll{overflow:auto}#trTable{min-width:0}#trTable caption{text-align:left;font-size:14px;font-weight:650}#trTable th:first-child{width:27%}
 #trResetDialog{width:min(440px,92vw)}
-@media(max-width:720px){.trWork{padding:12px}.trMessage{align-items:flex-start;flex-direction:column;gap:3px}.trColumns{grid-template-columns:1fr;gap:12px}#trSegments{grid-template-columns:repeat(3,1fr)}.trStake{font-size:11px;padding:5px}#trEnd{left:90%}#trKey{gap:9px}.trTrackRow{grid-template-columns:65px minmax(0,1fr)}#trMap{height:170px}#trReset{font-size:12px}}
+@media(max-width:720px){.trWork{padding:12px}.trMessage{align-items:flex-start;flex-direction:column;gap:3px}.trColumns{grid-template-columns:1fr;gap:12px}#trSegments{grid-template-columns:repeat(3,1fr)}#trKey{gap:9px}.trTrackRow{grid-template-columns:65px minmax(0,1fr)}#trMap{height:170px}#trReset{font-size:12px}}
 .trTaxon{display:flex;gap:8px;align-items:center;background:#fffef8;border:1px solid #d2d9cb;border-radius:8px;padding:6px 8px;min-height:42px;cursor:pointer;font-size:14px;font-weight:600}.trTaxon:has(input:checked){border-color:var(--forest);background:#e4efd9}.trTaxon img{width:36px;height:30px;object-fit:contain}.trTaxon input{accent-color:var(--forest);width:17px;height:17px;flex:none}.trPad #trChoices{display:grid;gap:5px}.trFootnote{margin-top:8px}#trLoupe{width:min(360px,92vw)}#trLoupeImg{display:block;width:100%;height:170px;object-fit:contain;margin:12px auto}#trPrevious summary{cursor:pointer;font-weight:bold}#trPrevContent{overflow-x:auto}.trPresence{margin:12px 0;width:100%;min-width:560px;border-collapse:separate;border-spacing:2px;text-align:center}.trPresence th,.trPresence td{padding:7px 3px;text-align:center;font-size:13px}.trPresence tbody th{text-align:left}.trPresence th:first-child{font-weight:700}.trPresence caption{text-align:left;font-weight:650;color:var(--dim);font-size:13px;margin-bottom:5px}.trPresence .seen{background:#d7e9cb;color:#244929;font-weight:700}.trPresence .absent{background:#f3f2e8;color:#475447}.trPresence .pending{background:#f8f8f3;color:#77796f}.trPresence thead th{background:#ecf0e3}.trPresence tbody th{position:sticky;left:0;background:var(--white)}.trAnimal{cursor:zoom-in}
 .trEntry{border-radius:8px}.trCount{display:flex;align-items:center;gap:7px;padding:6px 8px 4px 32px;font-size:14px}.trCount input{width:72px;min-height:35px;padding:4px 7px;background:#fffef8;border:1px solid #a5b6a4;border-radius:5px}.trCount input[aria-invalid=true]{border:2px solid #a9462d;background:#fbeee8}.trPresence .trCountBar{height:4px;display:block;background:#628153;border-radius:3px;margin:4px 0 0}
 </style></head>
@@ -72,18 +72,15 @@
 <section id="book" hidden><div class="title"><div class="kicker"><i></i>生態實地考察 ／ 野外筆記</div><h1>採樣紀錄</h1><p>查看每個樣方的觀察數據，並比較三個小區的生物分布。</p></div><div class="card note"><div class="bookhead"><h2>紅樹林泥灘</h2><select id="sessions" aria-label="選擇考察紀錄"></select></div><div id="records"></div><div class="bookActions"><button class="primary" id="returnField">返回實地考察</button><button class="secondary" hidden id="newSurvey">開始另一次考察</button></div></div></section>
 <section id="transect" hidden>
  <div class="title"><div class="kicker"><i></i>生態實地考察 ／ 連續樣線法</div><h1>紅樹林樣線調查</h1><p>由近海走向近陸，觀察每段樣繩接觸了哪些生物，比較三種生境的物種組合。</p></div>
- <section id="trOrientation" class="card trWork" hidden>
-  <h2>你會怎樣鋪設樣線？</h2>
-  <p>觀察下圖。要比較由近海至近陸的生物分布，樣線應該怎樣放？</p>
-  <div role="group" aria-label="選擇樣線方向" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-    <button type="button" class="secondary" id="trVertical">直放（由上至下）</button>
-    <button type="button" class="secondary" id="trHorizontal">橫放（由左至右）</button>
-  </div>
-  <p id="trOrientationFeedback" role="status"></p>
- </section>
  <section class="card"><div class="cardhead"><h2>鋪設樣線</h2><button class="secondary" id="trReset">重置樣線</button></div>
-  <div id="trMap"><img id="trAerial" alt="俯視示意圖，由左側海水和近岸泥灘，過渡至右側的紅樹植被。"><div id="trOverviewLine"></div><span id="trMapPosition" hidden></span><button class="trStake" id="trStart">起點 · 0 m</button><button class="trStake" id="trEnd">終點 · 12 m</button></div>
-  <div class="trMessage"><strong id="trMapStep"></strong><span id="trMapHint"></span></div>
+  <div id="trMap">
+    <img id="trAerial" alt="俯視示意圖，由左側海水和近岸泥灘，過渡至右側的紅樹植被。">
+    <svg id="trRope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><line id="trOverviewLine" vector-effect="non-scaling-stroke"/></svg>
+    <span class="trPoint" id="trFirstPoint" hidden></span><span class="trPoint" id="trSecondPoint" hidden></span>
+    <span id="trMapPosition" hidden></span><span id="trKeyboardPoint" hidden></span>
+    <button type="button" id="trPickPoint" aria-label="在地圖上選擇樣線端點" aria-describedby="trMapHint trKeyboardHint"><span id="trKeyboardHint" class="trVisuallyHidden">用方向鍵移動準星，按 Enter 或空白鍵選取位置。</span></button>
+  </div>
+  <div class="trMessage" role="status"><strong id="trMapStep"></strong><span id="trMapHint"></span></div>
  </section>
  <section id="trWork" class="card trWork" hidden>
   <div class="trHeading"><div><div class="kicker">沿線觀察</div><h2 id="trSegmentTitle"></h2></div><span id="trProgress" class="status"></span></div>
@@ -481,7 +478,7 @@ const trLength=2; // metres per contiguous observation window
 function newTransect(){
   return {v:2,seed:Math.floor(Math.random()*4294967296),stage:0,index:0,
     present:Array.from({length:trSegmentCount},()=>[]),saved:Array(trSegmentCount).fill(false),
-    counts:Array.from({length:trSegmentCount},()=>({})),counted:Array(trSegmentCount).fill(false),orientationChosen:false};
+    counts:Array.from({length:trSegmentCount},()=>({})),counted:Array(trSegmentCount).fill(false),points:[]};
 }
 function loadTransect(){
   try{
@@ -493,6 +490,12 @@ function loadTransect(){
       data.present.every(list=>Array.isArray(list)&&list.every(k=>Number.isInteger(k)&&k>=0&&k<trTaxa.length))){
       data.counts ??= Array.from({length:trSegmentCount},()=>({}));
       data.counted ??= Array(trSegmentCount).fill(false);
+      const validPoints=Array.isArray(data.points) && data.points.length===data.stage &&
+        data.points.every(point=>[point?.x,point?.y].every(value=>Number.isFinite(value)&&value>=0&&value<=100));
+      if(!validPoints){
+        data.points=data.stage===2?[{x:19,y:52},{x:91,y:52}]:[];
+        if(data.stage===1)data.stage=0;
+      }
       return data;
     }
   }catch{}
@@ -524,21 +527,37 @@ function trBounds(i){return i*trLength+"–"+(i+1)*trLength+" m";}
 function trFeedback(message,isError=false){
   $("trFeedback").textContent=message;$("trFeedback").classList.toggle("error",isError);
 }
+let trPlacementHint="";
+let trCursor={x:50,y:50};
+function positionMapMarker(id,{x,y}){
+  const marker=$(id);
+  marker.style.left=x+"%";marker.style.top=y+"%";
+}
 function renderTransect(){
-  const {stage,index,saved}=trState;
-  const needsOrientation=stage===0 && !trState.orientationChosen;
-  $("trOrientation").hidden=!needsOrientation;
-  $("trStart").disabled=stage!==0 || needsOrientation;$("trEnd").disabled=stage!==1;
-  $("trMap").classList.toggle("laid",stage===2);
-  $("trMapStep").textContent=["先固定近海端","拉直樣繩","樣線已鋪設"][stage];
-  $("trMapHint").textContent=["按近海泥灘上的「起點」，把樣繩固定在 0 m。","按近陸植被旁的「終點」，把樣繩由海向陸拉直至 12 m。","沿同一條 12 m 樣線逐段觀察，每段長 2 m。"][stage];
-  if(needsOrientation){
-    $("trMapStep").textContent="先選擇樣線方向";
-    $("trMapHint").textContent="觀察圖中的海水、泥灘和紅樹植被分布。";
+  const {stage,index,saved,points}=trState;
+  const [first,second]=points;
+  $("trPickPoint").hidden=stage===2;
+  $("trFirstPoint").hidden=!first;$("trSecondPoint").hidden=!second;
+  $("trRope").toggleAttribute("hidden",!second);
+  $("trKeyboardPoint").hidden=stage===2;
+  positionMapMarker("trKeyboardPoint",trCursor);
+  if(first){
+    positionMapMarker("trFirstPoint",first);
+    $("trFirstPoint").textContent=second?"0 m":"1";
   }
+  if(second){
+    positionMapMarker("trSecondPoint",second);
+    $("trSecondPoint").textContent="12 m";
+    const line=$("trOverviewLine");
+    line.setAttribute("x1",first.x);line.setAttribute("y1",first.y);
+    line.setAttribute("x2",second.x);line.setAttribute("y2",second.y);
+  }
+  $("trMapStep").textContent=trPlacementHint?"請重新選擇兩點":["在地圖上選擇第一點","在地圖上選擇第二點","樣線已鋪設"][stage];
+  $("trMapHint").textContent=trPlacementHint||["要比較由近海至近陸的生物分布，請在地圖上點選兩個位置。","再點選另一個位置作為樣線的另一端。","沿這條由近海至近陸的 12 m 樣線逐段觀察，每段長 2 m。"][stage];
   $("trWork").hidden=stage!==2;$("trResults").hidden=stage!==2;$("trMapPosition").hidden=stage!==2;
   if(stage!==2)return;
-  $("trMapPosition").style.left=(19+(index+.5)*12)+"%";
+  const fraction=(index+.5)/trSegmentCount;
+  positionMapMarker("trMapPosition",{x:first.x+(second.x-first.x)*fraction,y:first.y+(second.y-first.y)*fraction});
   const counted=trState.counted.filter(Boolean).length;
   $("trProgress").textContent=counted+" / 6 段已核對數量";
   $("trSegmentTitle").textContent=trBounds(index)+" · "+landmarks[Math.floor(index/2)];
@@ -655,19 +674,41 @@ showLegacyTransect();
 for(let i=0;i<trSegmentCount;i++){
   const b=element("button");b.onclick=()=>{trState.index=i;saveTransect();renderTransect();};$("trSegments").append(b);
 }
-$("trVertical").onclick=()=>{
-  $("trOrientationFeedback").textContent="再試一次。沿圖中的上下方向放，樣線會留在同一帶。試找一個能穿過不同生境的方向。";
-};
-$("trHorizontal").onclick=()=>{
-  trState.orientationChosen=true;
-  $("trOrientationFeedback").textContent="";
+function selectTransectPoint(point){
+  if(trState.stage===2)return;
+  trPlacementHint="";
+  if(trState.stage===0){
+    trState.points=[point];
+    trState.stage=1;
+  }else{
+    const [nearSea,nearLand]=[trState.points[0],point].sort((a,b)=>a.x-b.x);
+    if(nearSea.x<14){
+      trPlacementHint="其中一端太靠海。試把近海的一端放在露出的泥灘上。";
+    }else if(nearLand.x-nearSea.x<36 || nearSea.x>40 || nearLand.x<68){
+      trPlacementHint="這條樣線未能橫跨不同生境。試把兩端分別放在近海泥灘和近陸紅樹植被，中間穿過林緣。";
+    }
+    trState.stage=trPlacementHint?0:2;
+    trState.points=trPlacementHint?[]:[nearSea,nearLand];
+  }
   saveTransect();renderTransect();
-  $("trMapStep").textContent="答對了！先固定近海端";
-  $("trMapHint").textContent="橫放可由近海穿過泥灘到近陸植被。按「起點」把樣繩固定在 0 m。";
-  $("trStart").focus();
+  if(trState.stage===2){
+    $("trWork").scrollIntoView({block:"start"});
+    $("trSegments").children[0].focus({preventScroll:true});
+  }
+}
+$("trPickPoint").onclick=event=>{
+  if(event.detail===0){selectTransectPoint(trCursor);return;}
+  const rect=event.currentTarget.getBoundingClientRect();
+  selectTransectPoint({x:(event.clientX-rect.left)/rect.width*100,y:(event.clientY-rect.top)/rect.height*100});
 };
-$("trStart").onclick=()=>{trState.stage=1;saveTransect();renderTransect();$("trEnd").focus();};
-$("trEnd").onclick=()=>{trState.stage=2;saveTransect();renderTransect();$("trWork").scrollIntoView({block:"start"});$("trSegments").children[0].focus({preventScroll:true});};
+$("trPickPoint").onkeydown=event=>{
+  const direction={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
+  if(!direction)return;
+  event.preventDefault();
+  const [dx,dy]=direction;
+  trCursor={x:Math.min(95,Math.max(5,trCursor.x+dx)),y:Math.min(95,Math.max(5,trCursor.y+dy))};
+  positionMapMarker("trKeyboardPoint",trCursor);
+};
 $("trSave").onclick=checkTransect;
 $("trNext").onclick=()=>{
   const next=Array.from({length:6},(_,j)=>(trState.index+j+1)%6).find(i=>!trState.counted[i]);
@@ -675,7 +716,7 @@ $("trNext").onclick=()=>{
   trState.index=next;saveTransect();renderTransect();$("trWork").scrollIntoView({block:"start"});
 };
 $("trReset").onclick=()=>$("trResetDialog").showModal();$("trCancel").onclick=()=>$("trResetDialog").close();
-$("trConfirm").onclick=()=>{trState=newTransect();saveTransect();$("trResetDialog").close();renderTransect();$("trOrientationFeedback").textContent="";$("trVertical").focus();};
+$("trConfirm").onclick=()=>{trState=newTransect();trPlacementHint="";trCursor={x:50,y:50};saveTransect();$("trResetDialog").close();renderTransect();$("trPickPoint").focus();};
 if(location.hash==="#transect")switchTab(false,true);
 else if(location.hash==="#quadrat-records")switchTab(true);
 </script></body></html>

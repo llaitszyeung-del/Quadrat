@@ -42,7 +42,7 @@
 #trTape{position:absolute;z-index:2;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(115deg,#fffbee 0 4px,#ddd6bb 4px 6px);box-shadow:0 1px 2px #352c1f;pointer-events:none}
 .trAnimal{position:absolute;width:clamp(32px,7%,67px);height:clamp(34px,22%,60px);transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:2px solid transparent;padding:2px;display:grid;place-items:center}
 .trAnimal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px #2f281b99);pointer-events:none}
-.trAnimal[aria-pressed=true]{border-color:#f9dd75;box-shadow:0 0 0 1px #684d24}.trAnimal b{position:absolute;z-index:3;bottom:84%;left:50%;transform:translateX(-50%);font:700 12px/20px system-ui;background:#f9dd75;color:#353322;border-radius:9px;padding:0 5px;white-space:nowrap}
+.trAnimal.trContact img{filter:drop-shadow(1px 2px 1px #2f281b99) drop-shadow(1px 0 1px #d9ffac) drop-shadow(-1px 0 1px #d9ffac) drop-shadow(0 0 4px #56ff34) drop-shadow(0 0 5px #188b16)}.trAnimal[aria-pressed=true]{border-color:#f9dd75;box-shadow:0 0 0 1px #684d24}.trAnimal b{position:absolute;z-index:3;bottom:84%;left:50%;transform:translateX(-50%);font:700 12px/20px system-ui;background:#f9dd75;color:#353322;border-radius:9px;padding:0 5px;white-space:nowrap}
 #trRuler{display:flex;justify-content:space-between;border-top:3px solid #59644f;background:#edeedd;padding:3px 5px;font:600 12px/1.6 system-ui;color:#324636}
 #trRuler span:before{content:"";display:block;width:1px;height:5px;background:#737956;margin:0 auto}.trPad{background:#f0f2e7;border-radius:10px;padding:15px}.trPad h3{font-size:17px}
 #trChoices{margin:12px 0}.trChoice{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:14px;font-weight:600}.trChoice select{padding:6px;min-width:105px;background:#fffef8}
@@ -85,7 +85,7 @@
  <section id="trWork" class="card trWork" hidden>
   <div class="trHeading"><div><div class="kicker">沿線觀察</div><h2 id="trSegmentTitle"></h2></div><span id="trProgress" class="status"></span></div>
   <div id="trSegments" role="group" aria-label="選擇觀察線段"></div>
-  <div class="trColumns"><div><p class="trRule">沿白色樣繩由左至右觀察。只記錄碰到繩的生物，同一類只勾選一次，再填寫碰到繩的個體數。點選生物可放大觀察。</p>
+  <div class="trColumns"><div><p class="trRule">沿白色樣繩由左至右觀察。<strong>只記錄以綠色高光標示的生物</strong>，它們都接觸到樣繩。同一類只勾選一次，再填寫該類的個體數。點選生物可放大觀察。</p>
     <div id="trGround" aria-label="樣線近觀"><div id="trTape"></div><div id="trObjects"></div></div>
     <div id="trRuler" aria-label="距離近海端的刻度（米）"></div>
     <p class="trSmall trFootnote">生物圖像已放大。以此刻與繩接觸的位置為準，包括暫時停留的魚和蟹。</p>
@@ -506,6 +506,7 @@ function saveTransect(){
   try{localStorage.setItem(trKeyName,JSON.stringify(trState));$("trStorage").textContent="";}
   catch{$("trStorage").textContent="此預覽只能暫存本頁進度，請在關閉頁面前抄下結果。";}
 }
+function touchesTransect(object){return object.y===50;}
 function trLayout(index){
   // The seed fixes every organism on one laid line across revisits and reloads.
   let n=(trState.seed+Math.imul(index+1,2654435761))>>>0;
@@ -569,9 +570,10 @@ function renderTransect(){
   $("trObjects").replaceChildren();$("trChoices").replaceChildren();
   for(const o of objects){
     const b=element("button","trAnimal"),img=trThumb(o.kind),sp=trTaxa[o.kind];
+    b.classList.toggle("trContact",touchesTransect(o));
     b.type="button";b.style.left=o.dm*5+"%";b.style.top=o.y+"%";
     img.style.transform="rotate("+o.angle+"deg)";b.append(img);
-    b.setAttribute("aria-label","放大觀察："+sp.name+"，"+trDistance(index,o)+" 米，"+(o.y===50?"與樣繩接觸":o.y<50?"位於樣繩上方":"位於樣繩下方"));
+    b.setAttribute("aria-label","放大觀察："+sp.name+"，"+trDistance(index,o)+" 米，"+(touchesTransect(o)?"與樣繩接觸":o.y<50?"位於樣繩上方":"位於樣繩下方"));
     b.onclick=()=>{
       $("trLoupeName").textContent=sp.name;$("trLoupeImg").src=trImages[o.kind];$("trLoupeImg").alt=sp.name;
       $("trLoupeHint").textContent=sp.detail;$("trLoupe").showModal();
@@ -611,7 +613,7 @@ function checkTransect(){
   if(trState.counted[i]||trState.stage!==2)return;
   const observed=new Map();
   for(const object of trLayout(i)){
-    if(object.y===50)observed.set(object.kind,(observed.get(object.kind)||0)+1);
+    if(touchesTransect(object))observed.set(object.kind,(observed.get(object.kind)||0)+1);
   }
   const extra=selected.find(k=>!observed.has(k));
   if(extra!==undefined){trFeedback("請再檢查「"+trTaxa[extra].name+"」：有沒有個體真正碰到這段白繩？",true);return;}

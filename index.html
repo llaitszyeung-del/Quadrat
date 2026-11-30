@@ -86,8 +86,8 @@
 .kiteAxis span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
 .kiteAxisLabel{grid-column:2;text-align:center;color:var(--dim);font-size:13px}
 .kiteTaxon{font-size:clamp(12px,1.7vw,15px);font-weight:700;color:var(--ink)}
-.kiteRow{position:relative}
-.kiteRow svg{display:block;width:100%;height:auto;min-height:56px;overflow:visible}
+.kiteRow{position:relative;background-image:linear-gradient(to bottom,#d4ddd2 .65px,transparent .65px);background-size:100% calc(100% / var(--kite-grid-rows))}
+.kiteRow svg{display:block;width:100%;height:auto;min-height:56px;max-height:260px;overflow:visible}
 @media (orientation:landscape) and (any-pointer:coarse){
   .kiteGrid{
     --kite-row-budget:clamp(36px,calc((100svh - 168px) / 6),76px);
@@ -96,7 +96,7 @@
     max-width:calc(104px + var(--kite-row-budget) * var(--kite-view-ratio));
     margin-inline:auto;
   }
-  .kiteRow svg{min-height:0}
+  .kiteRow svg{min-height:0;max-height:var(--kite-row-budget)}
 }
 .kiteGuide,.kiteMajorGuide,.kiteBaseline,.kiteShape,.kiteSample{vector-effect:non-scaling-stroke}
 .kiteGuide{fill:none;stroke:#d4ddd2;stroke-width:.65}
@@ -216,7 +216,7 @@
     <section class="beltKite" aria-labelledby="trKiteTitle">
       <h3 id="trKiteTitle">鳶形圖</h3>
       <p id="trKiteEmpty" class="beltHint">儲存樣方紀錄後，這裏會顯示鳶形圖。</p>
-      <p id="trKiteHint" class="beltHint" hidden>橫向每小格為 0.5 米。由中線向上數格，每小格代表 <strong id="trKiteUnit">1</strong> 個個體。中線上的點代表已記錄的樣方。</p>
+      <p id="trKiteHint" class="beltHint" hidden>橫向每小格為 0.5 米。在同一距離，由鳶形上緣數到下緣。縱向每小格代表 <strong>1</strong> 個個體。中線上的點代表已記錄的樣方。</p>
       <div id="trKite" class="kiteGrid" aria-hidden="true" hidden></div>
     </section>
     <p id="trStorage" class="bookTip" role="status">紀錄會儲存在目前的瀏覽器。</p>
@@ -727,11 +727,10 @@ function renderBeltKite(){
   if(!recorded.length)return;
 
   const peak=Math.max(1,...recorded.flat());
-  const countPerSquare=Math.ceil(peak/6);
-  $("trKiteUnit").textContent=countPerSquare.toLocaleString("zh-HK");
-  const mid=Math.max(3,Math.ceil(peak/countPerSquare))+1;
+  const mid=Math.max(3,Math.ceil(peak/2))+1;
   const height=mid*2,span=beltLength*2;
-  chart.style.setProperty("--kite-view-ratio",span/height);
+  chart.style.setProperty("--kite-view-ratio",Math.max(3,span/height));
+  chart.style.setProperty("--kite-grid-rows",height);
   const position=i=>beltDistances[i]/beltLength*100+"%";
   const palette=["#81602d","#8c536d","#3a704a","#167484","#b35c33","#5665a3"];
 
@@ -739,9 +738,7 @@ function renderBeltKite(){
   for(let x=0;x<=span;x++){
     (x%10===0?major:minor).push("M"+x+" 0V"+height);
   }
-  for(let y=0;y<=height;y++){
-    if(y!==mid)(y===0||y===height?major:minor).push("M0 "+y+"H"+span);
-  }
+  major.push("M0 0H"+span,"M0 "+height+"H"+span);
 
   beltTaxa.forEach((taxon,kind)=>{
     const name=element("div","kiteTaxon",taxon.name);
@@ -767,7 +764,7 @@ function renderBeltKite(){
     beltRecords.forEach((record,i)=>{
       if(!record){drawRun();return;}
       const x=beltDistances[i]*2;
-      const half=record[kind]/countPerSquare;
+      const half=record[kind]/2;
       run.push({x,half});
       const point=element("span","kitePoint");
       point.style.left=position(i);

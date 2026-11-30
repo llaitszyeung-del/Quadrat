@@ -29,15 +29,15 @@
 .beltHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
 .beltHeading h2:focus,.beltCard h2:focus{outline:none}
 .beltHint{font-size:14px}
-.beltMap{position:relative;isolation:isolate;height:clamp(156px,24vw,338px);background:#788b75;overflow:hidden}
+.beltMap{--belt-start:20%;--belt-end:9%;--belt-axis:54%;position:relative;isolation:isolate;height:clamp(156px,24vw,338px);background:#788b75;overflow:hidden}
 #trAerial{display:block;width:100%;height:100%;object-fit:fill}
-.beltRoute{position:absolute;left:20%;right:9%;top:54%;height:18px;transform:translateY(-50%);background:#fff4c94d;border-block:1px solid #ffe8a9;box-shadow:0 1px 3px #292b1c6b;pointer-events:none}
+.beltRoute{position:absolute;left:var(--belt-start);right:var(--belt-end);top:var(--belt-axis);height:18px;transform:translateY(-50%);background:#fff4c94d;border-block:1px solid #ffe8a9;box-shadow:0 1px 3px #292b1c6b;pointer-events:none}
 .beltRoute::after{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #fff3cc}
-.beltEndpoint{position:absolute;top:calc(54% + 29px);left:20%;transform:translateX(-50%);color:#fff;background:#1d3428ed;border-radius:6px;padding:3px 7px;white-space:nowrap;font-weight:700;font-size:12px}
+.beltEndpoint{position:absolute;top:calc(var(--belt-axis) + 29px);left:var(--belt-start);transform:translateX(-50%);color:#fff;background:#1d3428ed;border-radius:6px;padding:3px 7px;white-space:nowrap;font-weight:700;font-size:12px}
 .beltEndpoint::before{content:"";position:absolute;bottom:100%;left:50%;height:29px;border-left:2px solid #fff4c9}
-.beltEndpoint.land{left:auto;right:9%;transform:translateX(26%)}
-.beltEndpoint.land::before{left:auto;right:26%}
-.beltStation{position:absolute;top:54%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;padding:0;background:transparent}
+.beltEndpoint.land{left:auto;right:var(--belt-end);transform:translateX(50%)}
+#trStations{position:absolute;inset:0 var(--belt-end) 0 var(--belt-start);pointer-events:none}
+.beltStation{position:absolute;top:var(--belt-axis);transform:translate(-50%,-50%);display:grid;place-items:center;width:min(42px,16.66%);height:42px;padding:0;background:transparent;pointer-events:auto}
 .beltStation span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 3px;border:2px solid #fff6de;border-radius:5px;background:#254734;color:#fff;box-shadow:0 2px 8px #1b211f80;font:700 clamp(10px,1.4vw,13px)/1 system-ui;white-space:nowrap}
 .beltStation[aria-pressed=true] span{background:var(--lime);color:#203624;border-color:#fff}
 .beltStation[data-recorded=true]::after{content:"✓";position:absolute;top:-4px;right:-2px;width:17px;height:17px;border:1px solid #fff;border-radius:50%;background:#284f39;color:#fff;font:700 11px/15px system-ui}
@@ -81,8 +81,8 @@
   .beltEndpoint{font-size:11px}
 }
 @media(max-width:420px){
-  .beltStation{width:36px}
   .beltStation span{min-width:30px;height:30px}
+  .beltTable thead th:not(:first-child){padding-inline:1px;font-size:11px;white-space:nowrap}
   .beltInput{grid-template-columns:28px 1fr 65px}
   .beltInput img{width:28px}
 }
@@ -106,7 +106,7 @@
   <div class="title">
     <div class="kicker"><i></i>生態實地考察 ／ 樣帶法</div>
     <h1>紅樹林樣帶調查</h1>
-    <p>沿 30 米樣帶由近海走向近陸，記錄五個樣方內的生物數量，比較各類生物在不同位置的分布。</p>
+    <p>沿 30 米樣帶由近海走向近陸，記錄七個樣方內的生物數量，比較各類生物在不同位置的分布。</p>
   </div>
 
   <section class="card" aria-labelledby="trMapTitle">
@@ -117,11 +117,11 @@
     <div class="beltMap" id="trMap">
       <img id="trAerial" alt="紅樹林俯視圖，海水和泥灘在左方，紅樹植被在右方。">
       <div class="beltRoute" aria-hidden="true"></div>
-      <span class="beltEndpoint">近海 0 m</span>
-      <span class="beltEndpoint land">近陸 30 m</span>
+      <span class="beltEndpoint">近海</span>
+      <span class="beltEndpoint land">近陸</span>
       <div id="trStations" role="group" aria-label="選擇樣方"></div>
     </div>
-    <p class="beltMapFoot beltHint">每隔 5 米設置一個 1 m × 1 m 樣方。點選地圖上的樣方，近看並記錄框內生物。</p>
+    <p class="beltMapFoot beltHint">從近海 0 米起，每隔 5 米設置一個 1 m × 1 m 樣方，直至近陸 30 米。點選地圖上的樣方，近看並記錄框內生物。</p>
   </section>
 
   <section id="trWork" class="card beltCard" aria-labelledby="trPlotTitle">
@@ -136,7 +136,7 @@
       </figure>
       <form id="trForm" class="beltForm">
         <h3>記錄框內生物</h3>
-        <p class="beltHint" id="trCountHint">填寫每類生物的個體數。沒有觀察到的類別填 0。</p>
+        <p class="beltHint" id="trCountHint">填寫觀察到的生物個體數。沒觀察到的類別可留空，儲存時會記為 0。</p>
         <div id="trInputs" class="beltInputs"></div>
         <div class="bookActions">
           <button class="primary" type="submit" id="trSave">儲存本樣方</button>
@@ -165,7 +165,7 @@
 </dialog>
 <dialog id="trResetDialog" aria-labelledby="trResetTitle" aria-describedby="trResetDescription">
   <h2 id="trResetTitle">重置樣帶調查？</h2>
-  <p id="trResetDescription">本次五個樣方的紀錄與未儲存的輸入會清除。</p>
+  <p id="trResetDescription">本次七個樣方的紀錄與未儲存的輸入會清除。</p>
   <div class="bookActions"><button type="button" id="trCancel" class="secondary" autofocus>取消</button><button type="button" id="trConfirm" class="primary">確認重置</button></div>
 </dialog>
 
@@ -533,10 +533,11 @@ species.forEach((s,i)=>{const div=element("div","guideItem"),info=element("div")
 readHistory();render();fit();if(sampleForZone())focusX(scenePosition(sampleForZone()).x);
 window.addEventListener("resize",fit);
 
-const beltKey="hk-mangrove-belt-transect.v1";
+const beltKey="hk-mangrove-belt-transect.v2";
+const beltLegacyKey="hk-mangrove-belt-transect.v1";
 const beltLength=30;
-const beltDistances=[5,10,15,20,25];
-const beltHabitats=[landmarks[0],landmarks[0],landmarks[1],landmarks[1],landmarks[2]];
+const beltDistances=[0,5,10,15,20,25,30];
+const beltHabitats=[landmarks[0],landmarks[0],landmarks[0],landmarks[1],landmarks[1],landmarks[2],landmarks[2]];
 const beltTaxa=[...species,
   {name:"彈塗魚",detail:"雙眼突出，身體細長，帶有藍色小斑點。"},
   {name:"招潮蟹",detail:"圖中的雄蟹有一隻特別大的橙紅色螯。"},
@@ -544,11 +545,13 @@ const beltTaxa=[...species,
 const beltImages=[...assets.species,...assets.transectExtras];
 // Simulated counts in the order of the field guide, from seaward to landward.
 const beltAbundance=[
+  [5,1,0,5,1,0],
   [4,2,0,4,1,0],
   [3,2,0,2,4,0],
   [2,4,2,1,4,0],
   [1,3,4,0,2,2],
-  [0,2,5,0,1,4]
+  [0,2,5,0,1,4],
+  [0,1,5,0,0,5]
 ];
 const beltCells=[7,26,16,0,32,22,5,9,31,12,34,19,3,28,24,11,1,29,8,21,14,33,4,18,23,35];
 const emptyBeltRecords=()=>beltDistances.map(()=>null);
@@ -557,11 +560,16 @@ let beltDrafts=emptyBeltRecords();
 let beltIndex=0;
 let beltStorageSynced=true;
 
-function readBeltRecords(raw){
+function readBeltRecords(){
+  const current=localStorage.getItem(beltKey);
+  const raw=current??localStorage.getItem(beltLegacyKey);
   let data;
   try{data=JSON.parse(raw);}catch{return emptyBeltRecords();}
+  if(!Array.isArray(data))return emptyBeltRecords();
+  // The prior survey stored only the five positions between the endpoints.
+  if(current===null)data=[null,...data.slice(0,5),null];
   return beltDistances.map((_,i)=>{
-    const row=data?.[i];
+    const row=data[i];
     return Array.isArray(row) && row.length===beltTaxa.length &&
       row.every(n=>Number.isSafeInteger(n)&&n>=0)?row:null;
   });
@@ -572,7 +580,7 @@ function beltStorageAvailable(available){
 }
 function storeBeltRecords(update){
   if(beltStorageSynced){
-    try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{}
+    try{beltRecords=readBeltRecords();}catch{}
   }
   beltRecords=update(beltRecords);
   try{
@@ -597,11 +605,13 @@ function showBeltOrganism(kind){
 function renderBeltOrganisms(){
   const objects=$("trObjects");
   objects.replaceChildren();
-  $("trGround").style.backgroundPosition=(beltIndex*25)+"% center";
+  const originalIndex=beltIndex-1;
+  $("trGround").style.backgroundPosition=Math.max(0,Math.min(100,originalIndex*25))+"% center";
+  const firstCell=(beltCells.length+originalIndex*5)%beltCells.length;
   let placed=0;
   beltAbundance[beltIndex].forEach((count,kind)=>{
     for(let i=0;i<count;i++){
-      const cell=beltCells[(placed+beltIndex*5)%beltCells.length];
+      const cell=beltCells[(placed+firstCell)%beltCells.length];
       const position=cell%6+.5+((cell*3)%5-2)*.07;
       const row=Math.floor(cell/6)+.5+((cell*2)%5-2)*.07;
       const button=element("button","beltOrganism");
@@ -633,7 +643,7 @@ function renderBeltStatus(){
 }
 function renderBeltResults(){
   const table=element("table","beltTable");
-  table.setAttribute("aria-label","五個樣方的生物個體數");
+  table.setAttribute("aria-label","七個樣方的生物個體數");
   const head=table.createTHead().insertRow();
   for(const name of ["生物",...beltDistances.map(distance=>distance+" m")]){
     const cell=element("th","",name);
@@ -666,7 +676,7 @@ function renderTransect(){
   beltTaxa.forEach((taxon,kind)=>{
     const label=element("label","beltInput");
     const input=element("input");
-    input.type="number";input.min="0";input.step="1";input.required=true;input.inputMode="numeric";
+    input.type="number";input.min="0";input.step="1";input.inputMode="numeric";
     input.value=values[kind]??"";
     input.setAttribute("aria-describedby","trCountHint");
     label.append(beltThumb(kind),element("span","",taxon.name),input);
@@ -691,14 +701,14 @@ function selectBeltPlot(index){
 function saveBeltPlot(event){
   event.preventDefault();
   const inputs=Array.from($("trInputs").querySelectorAll("input"));
-  const invalid=inputs.findIndex(input=>!input.validity.valid||!Number.isSafeInteger(input.valueAsNumber));
+  const counts=inputs.map(input=>input.value===""?0:input.valueAsNumber);
+  const invalid=inputs.findIndex((input,i)=>!input.validity.valid||!Number.isSafeInteger(counts[i]));
   if(invalid!==-1){
     inputs[invalid].setAttribute("aria-invalid","true");
     beltFeedback("請為「"+beltTaxa[invalid].name+"」填寫 0 或正整數。",true);
     inputs[invalid].focus();
     return;
   }
-  const counts=inputs.map(input=>input.valueAsNumber);
   storeBeltRecords(records=>records.map((record,i)=>i===beltIndex?counts:record));
   beltDrafts[beltIndex]=null;
   renderBeltStatus();
@@ -737,7 +747,7 @@ function showLineTransectArchive(){
   }
 }
 
-try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{beltStorageAvailable(false);}
+try{beltRecords=readBeltRecords();}catch{beltStorageAvailable(false);}
 $("trTab").onclick=()=>switchTab(false,true);
 $("trAerial").src=assets.transectMap;
 $("trGround").style.backgroundImage="url("+assets.mud+")";
@@ -746,7 +756,7 @@ beltDistances.forEach((distance,index)=>{
   const button=element("button","beltStation");
   button.type="button";
   button.append(element("span","",distance+" m"));
-  button.style.left=(20+71*distance/beltLength)+"%";
+  button.style.left=(distance/beltLength*100)+"%";
   button.onclick=()=>selectBeltPlot(index);
   $("trStations").append(button);
 });
@@ -775,7 +785,7 @@ $("trConfirm").onclick=()=>{
 showLineTransectArchive();
 window.addEventListener("storage",event=>{
   if(!beltStorageSynced || (event.key!==beltKey && event.key!==null))return;
-  try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{return;}
+  try{beltRecords=readBeltRecords();}catch{return;}
   if(!$("transect").hidden)renderTransect();
 });
 if(location.hash==="#transect")switchTab(false,true);

@@ -24,39 +24,71 @@
 .controls{margin-top:12px;padding:11px 17px;display:grid;grid-template-columns:130px 1fr auto;align-items:center;column-gap:22px}.controlTitle{grid-column:1;grid-row:1}.controlTitle h2{font-size:15px}.progressBars{grid-column:1;grid-row:2;margin:0}.controls>div:nth-child(3){grid-column:2;grid-row:1 / 3}.controls h3{font-size:15px}.controls p{margin:0;font-size:13px}.controls #act{grid-column:3;grid-row:1/3}.guide{margin-top:14px}
 @media(max-width:720px){.wrap{width:95%}.title{margin:16px 0 12px}.title .kicker{font-size:10px}.title p{font-size:13px}.cardhead{padding:8px 12px}.cardhead h2{font-size:16px}#vista{height:clamp(335px,54svh,540px)}#zones{top:9px;right:8px;gap:4px}.zone{padding:5px 7px;font-size:12px;min-height:39px;gap:5px}.zone b{font-size:14px}.zone .check:empty{display:none}#throwTool{width:175px;bottom:8%}.controls{padding:10px 12px;grid-template-columns:96px 1fr;column-gap:13px}.controls .controlTitle span{padding:4px}.controls #act{grid-column:1/3;grid-row:3;margin-top:8px}.guideItem img{width:50px}}
 
-#trMap{height:clamp(180px,28vw,390px);position:relative;isolation:isolate;background:#a8afa1;overflow:hidden}
+/* Belt transect */
+.beltCard{margin:16px 0;padding:clamp(13px,2.2vw,24px)}
+.beltHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+.beltHeading h2:focus,.beltCard h2:focus{outline:none}
+.beltHint{font-size:14px}
+.beltMap{position:relative;isolation:isolate;height:clamp(156px,24vw,338px);background:#788b75;overflow:hidden}
 #trAerial{display:block;width:100%;height:100%;object-fit:fill}
-
-
-
-
-
-#trRope,#trPickPoint{position:absolute;inset:0;width:100%;height:100%}#trRope{pointer-events:none}#trOverviewLine{stroke:#ffe393;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 2px #243726)}#trPickPoint{background:transparent;cursor:crosshair}#trPickPoint:hover{filter:none}#trPickPoint:focus-visible{outline-offset:-4px}.trPoint,#trKeyboardPoint{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.trPoint{display:grid;place-items:center;min-width:28px;padding:3px 5px;border:2px solid #fff8df;border-radius:20px;color:white;background:#254f3d;font-size:12px;font-weight:700;white-space:nowrap}#trKeyboardPoint{width:20px;height:20px;border:2px dashed white;border-radius:50%;box-shadow:0 0 0 2px #243726;display:none}#trMap:focus-within #trKeyboardPoint{display:block}.trVisuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#trMapPosition{position:absolute;top:52%;width:16px;height:16px;border:3px solid white;border-radius:50%;background:#ce8237;transform:translate(-50%,-45%);box-shadow:0 1px 5px #243726}
-.trMessage,.trHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}.trMessage{justify-content:flex-start;padding:13px 18px}.trMessage span,.trSmall,.trRule{color:var(--dim);font-size:14px}.trMessage strong{font-size:15px}
-.trWork{margin:16px 0;padding:20px}.trHeading{margin-bottom:12px}.trHeading h2{margin:3px 0}.trHeading .status{white-space:nowrap}
-#trSegments{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:15px}
-#trSegments button{border:1px solid var(--line);background:#f2f3e8;padding:8px 3px;border-radius:6px;font-weight:650;font-size:14px}
-#trSegments button[aria-pressed=true]{color:white;background:var(--forest);border-color:var(--forest)}
-.trColumns{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,.9fr);gap:20px}.trRule{margin:0 0 10px}
-#trGround{position:relative;overflow:hidden;height:clamp(205px,24vw,285px);background-size:cover;background-position:center;border-radius:8px 8px 0 0}
-#trTape{position:absolute;z-index:2;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(115deg,#fffbee 0 4px,#ddd6bb 4px 6px);box-shadow:0 1px 2px #352c1f;pointer-events:none}
-.trAnimal{position:absolute;width:clamp(32px,7%,67px);height:clamp(34px,22%,60px);transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:2px solid transparent;padding:2px;display:grid;place-items:center}
-.trAnimal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px #2f281b99);pointer-events:none}
-.trAnimal.trContact img{filter:drop-shadow(1px 2px 1px #2f281b99) drop-shadow(1px 0 1px #d9ffac) drop-shadow(-1px 0 1px #d9ffac) drop-shadow(0 0 4px #56ff34) drop-shadow(0 0 5px #188b16)}.trAnimal[aria-pressed=true]{border-color:#f9dd75;box-shadow:0 0 0 1px #684d24}.trAnimal b{position:absolute;z-index:3;bottom:84%;left:50%;transform:translateX(-50%);font:700 12px/20px system-ui;background:#f9dd75;color:#353322;border-radius:9px;padding:0 5px;white-space:nowrap}
-#trRuler{display:flex;justify-content:space-between;border-top:3px solid #59644f;background:#edeedd;padding:3px 5px;font:600 12px/1.6 system-ui;color:#324636}
-#trRuler span:before{content:"";display:block;width:1px;height:5px;background:#737956;margin:0 auto}.trPad{background:#f0f2e7;border-radius:10px;padding:15px}.trPad h3{font-size:17px}
-#trChoices{margin:12px 0}.trChoice{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:14px;font-weight:600}.trChoice select{padding:6px;min-width:105px;background:#fffef8}
-#trFeedback{font-size:14px;color:var(--forest);font-weight:650;margin:5px 0}#trFeedback.error{color:#993e27}#trSave,#trNext{margin:5px 4px 0 0}
-#trKey{display:flex;flex-wrap:wrap;gap:15px;margin-top:10px;font-size:13px;color:var(--dim)}#trKey span{display:flex;align-items:center;gap:4px}#trKey img{width:30px;height:24px;object-fit:contain}
-#trChart{margin:18px 2px}.trTrackRow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:6px 0}.trTrack{position:relative;display:flex;height:27px;border:1px solid var(--line);border-radius:4px;overflow:hidden}.trTrack i{flex:1;background:#f1f1ed;border-right:1px solid #d1d8c9}.trTrack i.done{background:#e1edd7}.trTrack em{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--forest)}
-.trAxis{display:flex;justify-content:space-between;font:12px system-ui;color:var(--dim)}.trScroll{overflow:auto}#trTable{min-width:0}#trTable caption{text-align:left;font-size:14px;font-weight:650}#trTable th:first-child{width:27%}
-#trResetDialog{width:min(440px,92vw)}
-@media(max-width:720px){.trWork{padding:12px}.trMessage{align-items:flex-start;flex-direction:column;gap:3px}.trColumns{grid-template-columns:1fr;gap:12px}#trSegments{grid-template-columns:repeat(3,1fr)}#trKey{gap:9px}.trTrackRow{grid-template-columns:65px minmax(0,1fr)}#trMap{height:170px}#trReset{font-size:12px}}
-.trTaxon{display:flex;gap:8px;align-items:center;background:#fffef8;border:1px solid #d2d9cb;border-radius:8px;padding:6px 8px;min-height:42px;cursor:pointer;font-size:14px;font-weight:600}.trTaxon:has(input:checked){border-color:var(--forest);background:#e4efd9}.trTaxon img{width:36px;height:30px;object-fit:contain}.trTaxon input{accent-color:var(--forest);width:17px;height:17px;flex:none}.trPad #trChoices{display:grid;gap:5px}.trFootnote{margin-top:8px}#trLoupe{width:min(360px,92vw)}#trLoupeImg{display:block;width:100%;height:170px;object-fit:contain;margin:12px auto}#trPrevious summary{cursor:pointer;font-weight:bold}#trPrevContent{overflow-x:auto}.trPresence{margin:12px 0;width:100%;min-width:560px;border-collapse:separate;border-spacing:2px;text-align:center}.trPresence th,.trPresence td{padding:7px 3px;text-align:center;font-size:13px}.trPresence tbody th{text-align:left}.trPresence th:first-child{font-weight:700}.trPresence caption{text-align:left;font-weight:650;color:var(--dim);font-size:13px;margin-bottom:5px}.trPresence .seen{background:#d7e9cb;color:#244929;font-weight:700}.trPresence .absent{background:#f3f2e8;color:#475447}.trPresence .pending{background:#f8f8f3;color:#77796f}.trPresence thead th{background:#ecf0e3}.trPresence tbody th{position:sticky;left:0;background:var(--white)}.trAnimal{cursor:zoom-in}
-.trEntry{border-radius:8px}.trCount{display:flex;align-items:center;gap:7px;padding:6px 8px 4px 32px;font-size:14px}.trCount input{width:72px;min-height:35px;padding:4px 7px;background:#fffef8;border:1px solid #a5b6a4;border-radius:5px}.trCount input[aria-invalid=true]{border:2px solid #a9462d;background:#fbeee8}.trPresence .trCountBar{height:4px;display:block;background:#628153;border-radius:3px;margin:4px 0 0}
+.beltRoute{position:absolute;left:20%;right:9%;top:54%;height:18px;transform:translateY(-50%);background:#fff4c94d;border-block:1px solid #ffe8a9;box-shadow:0 1px 3px #292b1c6b;pointer-events:none}
+.beltRoute::after{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #fff3cc}
+.beltEndpoint{position:absolute;top:calc(54% + 29px);left:20%;transform:translateX(-50%);color:#fff;background:#1d3428ed;border-radius:6px;padding:3px 7px;white-space:nowrap;font-weight:700;font-size:12px}
+.beltEndpoint::before{content:"";position:absolute;bottom:100%;left:50%;height:29px;border-left:2px solid #fff4c9}
+.beltEndpoint.land{left:auto;right:9%;transform:translateX(26%)}
+.beltEndpoint.land::before{left:auto;right:26%}
+.beltStation{position:absolute;top:54%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;padding:0;background:transparent}
+.beltStation span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 3px;border:2px solid #fff6de;border-radius:5px;background:#254734;color:#fff;box-shadow:0 2px 8px #1b211f80;font:700 clamp(10px,1.4vw,13px)/1 system-ui;white-space:nowrap}
+.beltStation[aria-pressed=true] span{background:var(--lime);color:#203624;border-color:#fff}
+.beltStation[data-recorded=true]::after{content:"✓";position:absolute;top:-4px;right:-2px;width:17px;height:17px;border:1px solid #fff;border-radius:50%;background:#284f39;color:#fff;font:700 11px/15px system-ui}
+.beltStation:focus-visible{outline-offset:-1px}
+.beltMapFoot{padding:11px 18px 13px}
+.beltWorkGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.beltObservation{margin:0;max-width:510px}
+.beltPlot{width:min(100%,430px);aspect-ratio:1;margin-inline:auto;border-radius:10px;padding:6%;display:grid;place-items:stretch;background-color:#887558;background-size:cover}
+.beltFrame{position:relative;border:5px ridge #eee8cc;box-shadow:2px 4px 6px #352a2180;isolation:isolate}
+.beltFrame::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.85%,#faf4d9af 50%,transparent 50.35%),linear-gradient(0deg,transparent 49.85%,#faf4d9af 50%,transparent 50.35%)}
+.beltOrganism{position:absolute;width:14%;height:14%;transform:translate(-50%,-50%);padding:0;display:block;background:transparent;border-radius:6px;cursor:zoom-in}
+.beltOrganism img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 2px 1px #30231990);pointer-events:none}
+.beltOrganism:focus-visible{z-index:1;outline-offset:0}
+.beltObservation figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;width:min(100%,430px);margin:7px auto 0}
+.beltForm{border:1px solid #dce3d5;border-radius:12px;background:#f1f3e9;padding:clamp(12px,2.2vw,22px)}
+.beltInputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:7px 12px;margin:12px 0}
+.beltInput{display:grid;grid-template-columns:32px 1fr 61px;align-items:center;gap:6px;min-height:49px;padding:4px 7px;background:var(--white);border:1px solid var(--line);border-radius:7px;font-size:14px;font-weight:650}
+.beltInput img{display:block;width:32px;height:29px;object-fit:contain}
+.beltInput input{width:100%;min-height:39px;border:1px solid #a5b6a4;border-radius:5px;padding:4px 6px;background:#fff}
+.beltInput input[aria-invalid=true]{border-color:#a3462d;background:#fff4ee}
+.beltForm .bookActions{margin-top:10px}
+.beltFeedback{margin-top:9px;color:var(--forest);font-size:14px;font-weight:650}
+.beltFeedback:empty{margin:0}
+.beltFeedback.error{color:#993e27}
+.beltResultsScroll{overflow-x:auto;margin-top:12px}
+.beltTable{min-width:0;table-layout:fixed;text-align:center}
+.beltTable th,.beltTable td{text-align:center;padding:8px 4px;font-size:clamp(12px,1.8vw,14px)}
+.beltTable th:first-child{text-align:left;width:25%;padding-left:8px}
+.beltTable tbody td{background:#f2f5ea;color:var(--forest);font-weight:700}
+.beltTable td.pending{background:transparent;color:var(--dim);font-weight:400}
+.beltArchive{overflow-x:auto;margin-top:8px}
+.beltArchive table{margin-top:12px}
+.beltArchive caption{text-align:left;font-weight:700}
+#trPrevious summary{cursor:pointer;font-weight:700}
+#trLoupe,#trResetDialog{width:min(420px,92vw)}
+#trLoupeImg{display:block;width:100%;height:160px;object-fit:contain;margin:14px auto}
+@media(max-width:760px){
+  .beltWorkGrid{grid-template-columns:1fr}
+  .beltObservation{width:min(100%,430px);margin:auto}
+  .beltMapFoot{padding:9px 12px}
+  .beltEndpoint{font-size:11px}
+}
+@media(max-width:420px){
+  .beltStation{width:36px}
+  .beltStation span{min-width:30px;height:30px}
+  .beltInput{grid-template-columns:28px 1fr 65px}
+  .beltInput img{width:28px}
+}
 </style></head>
 <body>
-<header><div class="wrap mast"><div class="brand"><span class="brandmark" aria-hidden="true">⌗</span>生態研習室</div><nav aria-label="主要頁面"><button id="fieldTab" class="tab active" aria-current="page">樣方</button><button id="trTab" class="tab">樣線</button><button id="bookTab" class="tab">樣方紀錄 <span id="badge">0</span></button></nav></div></header>
+<header><div class="wrap mast"><div class="brand"><span class="brandmark" aria-hidden="true">⌗</span>生態研習室</div><nav aria-label="主要頁面"><button id="fieldTab" class="tab active" aria-current="page">樣方</button><button id="trTab" class="tab">樣帶</button><button id="bookTab" class="tab">樣方紀錄 <span id="badge">0</span></button></nav></div></header>
 <main class="wrap">
 <section id="field"><div class="title"><div class="kicker"><i></i>生態實地考察 ／ 樣方法</div><h1>紅樹林樣方調查</h1><p>由近海泥灘走到近陸林緣，每區隨機取樣三次，比較三類生物在海陸之間的分布。</p></div>
 <div class="layout"><section class="card habitat"><div class="cardhead"><h2><span class="loc" aria-hidden="true">⌖</span><span id="location"></span></h2><div class="sceneActions"><span class="status"><i></i>低潮</span><button id="resetSurvey" class="secondary">重置本次考察</button></div></div>
@@ -71,36 +103,71 @@
 <section class="card tally"><h2>三區樣方點算紀錄</h2><div id="fieldTally"></div><p class="bookTip">各區的生物數量按教學情境模擬。每次落點和框內數目均有隨機變化。</p></section></section>
 <section id="book" hidden><div class="title"><div class="kicker"><i></i>生態實地考察 ／ 野外筆記</div><h1>採樣紀錄</h1><p>查看每個樣方的觀察數據，並比較三個小區的生物分布。</p></div><div class="card note"><div class="bookhead"><h2>紅樹林泥灘</h2><select id="sessions" aria-label="選擇考察紀錄"></select></div><div id="records"></div><div class="bookActions"><button class="primary" id="returnField">返回實地考察</button><button class="secondary" hidden id="newSurvey">開始另一次考察</button></div></div></section>
 <section id="transect" hidden>
- <div class="title"><div class="kicker"><i></i>生態實地考察 ／ 連續樣線法</div><h1>紅樹林樣線調查</h1><p>由近海走向近陸，觀察每段樣繩接觸了哪些生物，比較三種生境的物種組合。</p></div>
- <section class="card"><div class="cardhead"><h2>鋪設樣線</h2><button class="secondary" id="trReset">重置樣線</button></div>
-  <div id="trMap">
-    <img id="trAerial" alt="俯視示意圖，由左側海水和近岸泥灘，過渡至右側的紅樹植被。">
-    <svg id="trRope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><line id="trOverviewLine" vector-effect="non-scaling-stroke"/></svg>
-    <span class="trPoint" id="trFirstPoint" hidden></span><span class="trPoint" id="trSecondPoint" hidden></span>
-    <span id="trMapPosition" hidden></span><span id="trKeyboardPoint" hidden></span>
-    <button type="button" id="trPickPoint" aria-label="在地圖上選擇樣線端點" aria-describedby="trMapHint trKeyboardHint"><span id="trKeyboardHint" class="trVisuallyHidden">用方向鍵移動準星，按 Enter 或空白鍵選取位置。</span></button>
+  <div class="title">
+    <div class="kicker"><i></i>生態實地考察 ／ 樣帶法</div>
+    <h1>紅樹林樣帶調查</h1>
+    <p>沿 30 米樣帶由近海走向近陸，記錄五個樣方內的生物數量，比較各類生物在不同位置的分布。</p>
   </div>
-  <div class="trMessage" role="status"><strong id="trMapStep"></strong><span id="trMapHint"></span></div>
- </section>
- <section id="trWork" class="card trWork" hidden>
-  <div class="trHeading"><div><div class="kicker">沿線觀察</div><h2 id="trSegmentTitle"></h2></div><span id="trProgress" class="status"></span></div>
-  <div id="trSegments" role="group" aria-label="選擇觀察線段"></div>
-  <div class="trColumns"><div><p class="trRule">沿白色樣繩由左至右觀察。<strong>只記錄以綠色高光標示的生物</strong>，它們都接觸到樣繩。同一類只勾選一次，再填寫該類的個體數。點選生物可放大觀察。</p>
-    <div id="trGround" aria-label="樣線近觀"><div id="trTape"></div><div id="trObjects"></div></div>
-    <div id="trRuler" aria-label="距離近海端的刻度（米）"></div>
-    <p class="trSmall trFootnote">生物圖像已放大。以此刻與繩接觸的位置為準，包括暫時停留的魚和蟹。</p>
-  </div><aside class="trPad"><h3>本段出現了哪些生物？</h3><p class="trSmall">勾選有接觸樣繩的類別，並填寫每類的個體數。</p><div id="trChoices"></div><p id="trFeedback" role="status"></p><button class="primary" id="trSave">核對並儲存本段</button><button class="secondary" id="trNext" hidden>下一段</button></aside></div>
- </section>
- <section id="trResults" class="card trWork" hidden><div class="trHeading"><div><div class="kicker">考察結果</div><h2>沿樣線的生物分布</h2></div></div>
-  <p class="trSmall">每列是一類生物，每欄是一段 2 m 樣線。數字和色條顯示已核對的個體數。「未見」表示該段樣繩沒有接觸到這類生物。</p>
-  <div class="trScroll" id="trMatrix"></div>
-  <p class="trSmall trFootnote">這條樣線的分布屬教學模擬。圖鑑包括可辨認的物種，以及按外形辨認的螺類和幼苗。</p>
- </section>
- <details id="trPrevious" class="card trWork" hidden><summary>查看舊版樣線紀錄</summary><div id="trPrevContent"></div></details>
- <p id="trStorage" class="bookTip" role="status"></p>
+
+  <section class="card" aria-labelledby="trMapTitle">
+    <div class="cardhead">
+      <h2 id="trMapTitle">樣帶位置</h2>
+      <button type="button" class="secondary" id="trReset">重置調查</button>
+    </div>
+    <div class="beltMap" id="trMap">
+      <img id="trAerial" alt="紅樹林俯視圖，海水和泥灘在左方，紅樹植被在右方。">
+      <div class="beltRoute" aria-hidden="true"></div>
+      <span class="beltEndpoint">近海 0 m</span>
+      <span class="beltEndpoint land">近陸 30 m</span>
+      <div id="trStations" role="group" aria-label="選擇樣方"></div>
+    </div>
+    <p class="beltMapFoot beltHint">每隔 5 米設置一個 1 m × 1 m 樣方。點選地圖上的樣方，近看並記錄框內生物。</p>
+  </section>
+
+  <section id="trWork" class="card beltCard" aria-labelledby="trPlotTitle">
+    <div class="beltHeading">
+      <h2 id="trPlotTitle" tabindex="-1"></h2>
+      <span id="trProgress" class="status"></span>
+    </div>
+    <div class="beltWorkGrid">
+      <figure class="beltObservation">
+        <div class="beltPlot" id="trGround"><div class="beltFrame" id="trObjects" role="group" aria-label="樣方內的生物"></div></div>
+        <figcaption class="caption"><span>模擬樣方俯視圖 · 1 m × 1 m</span><span>點選生物可放大辨認</span></figcaption>
+      </figure>
+      <form id="trForm" class="beltForm">
+        <h3>記錄框內生物</h3>
+        <p class="beltHint" id="trCountHint">填寫每類生物的個體數。沒有觀察到的類別填 0。</p>
+        <div id="trInputs" class="beltInputs"></div>
+        <div class="bookActions">
+          <button class="primary" type="submit" id="trSave">儲存本樣方</button>
+          <button class="secondary" type="button" id="trNext" hidden>下一個樣方</button>
+        </div>
+        <p id="trFeedback" class="beltFeedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="trResults" class="card beltCard" aria-labelledby="trResultsTitle">
+    <div class="beltHeading"><h2 id="trResultsTitle" tabindex="-1">樣帶調查紀錄</h2></div>
+    <p class="beltHint">各樣方由近海至近陸排列。「—」代表尚未記錄，0 代表樣方內未見該類生物。</p>
+    <div class="beltResultsScroll" id="trMatrix"></div>
+    <p id="trStorage" class="bookTip" role="status">紀錄會儲存在目前的瀏覽器。</p>
+  </section>
+
+  <details id="trPrevious" class="card beltCard" hidden>
+    <summary>查看以往的樣線紀錄</summary>
+    <div id="trPrevContent" class="beltArchive"></div>
+  </details>
 </section>
-<dialog id="trLoupe" aria-labelledby="trLoupeName"><div class="trHeading"><h2 id="trLoupeName"></h2><button class="secondary" id="trCloseLoupe">關閉</button></div><img id="trLoupeImg" alt=""><p id="trLoupeHint"></p></dialog>
-<dialog id="trResetDialog" aria-labelledby="trResetTitle"><h2 id="trResetTitle">重新進行樣線調查？</h2><p>本次樣線的紀錄和觀察筆記將會清除，你可以重新鋪設樣線。</p><div class="bookActions"><button id="trCancel" class="secondary" autofocus>取消</button><button id="trConfirm" class="primary">重置樣線</button></div></dialog>
+<dialog id="trLoupe" aria-labelledby="trLoupeName">
+  <div class="beltHeading"><h2 id="trLoupeName"></h2><button type="button" class="secondary" id="trCloseLoupe">關閉</button></div>
+  <img id="trLoupeImg" alt=""><p id="trLoupeHint"></p>
+</dialog>
+<dialog id="trResetDialog" aria-labelledby="trResetTitle" aria-describedby="trResetDescription">
+  <h2 id="trResetTitle">重置樣帶調查？</h2>
+  <p id="trResetDescription">本次五個樣方的紀錄與未儲存的輸入會清除。</p>
+  <div class="bookActions"><button type="button" id="trCancel" class="secondary" autofocus>取消</button><button type="button" id="trConfirm" class="primary">確認重置</button></div>
+</dialog>
 
 <p id="persist" role="status"></p><div id="saveStatus" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
 </main>
@@ -466,259 +533,251 @@ species.forEach((s,i)=>{const div=element("div","guideItem"),info=element("div")
 readHistory();render();fit();if(sampleForZone())focusX(scenePosition(sampleForZone()).x);
 window.addEventListener("resize",fit);
 
-const trKeyName="hk-mangrove-transect.presence.v2";
-const trTaxa=[...species,
-  {name:"彈塗魚",detail:"雙眼突出，身體細長，帶藍色小斑點。"},
-  {name:"招潮蟹",detail:"圖中雄蟹有一隻特別大的橙紅色螯。"},
-  {name:"鹵蕨",detail:"葉軸兩側排列着長橢圓形的小葉，圖中顯示一片羽狀複葉。"}];
-const trImages=[...assets.species,...assets.transectExtras];
-function trThumb(k){const img=new Image();img.src=trImages[k];img.alt="";img.draggable=false;return img;}
-const trSegmentCount=6;
-const trLength=2; // metres per contiguous observation window
-function newTransect(){
-  return {v:2,seed:Math.floor(Math.random()*4294967296),stage:0,index:0,
-    present:Array.from({length:trSegmentCount},()=>[]),saved:Array(trSegmentCount).fill(false),
-    counts:Array.from({length:trSegmentCount},()=>({})),counted:Array(trSegmentCount).fill(false),points:[]};
+const beltKey="hk-mangrove-belt-transect.v1";
+const beltLength=30;
+const beltDistances=[5,10,15,20,25];
+const beltHabitats=[landmarks[0],landmarks[0],landmarks[1],landmarks[1],landmarks[2]];
+const beltTaxa=[...species,
+  {name:"彈塗魚",detail:"雙眼突出，身體細長，帶有藍色小斑點。"},
+  {name:"招潮蟹",detail:"圖中的雄蟹有一隻特別大的橙紅色螯。"},
+  {name:"鹵蕨",detail:"葉軸兩側排列着長橢圓形的小葉。圖中每片羽狀複葉代表一株鹵蕨。"}];
+const beltImages=[...assets.species,...assets.transectExtras];
+// Simulated counts in the order of the field guide, from seaward to landward.
+const beltAbundance=[
+  [4,2,0,4,1,0],
+  [3,2,0,2,4,0],
+  [2,4,2,1,4,0],
+  [1,3,4,0,2,2],
+  [0,2,5,0,1,4]
+];
+const beltCells=[7,26,16,0,32,22,5,9,31,12,34,19,3,28,24,11,1,29,8,21,14,33,4,18,23,35];
+const emptyBeltRecords=()=>beltDistances.map(()=>null);
+let beltRecords=emptyBeltRecords();
+let beltDrafts=emptyBeltRecords();
+let beltIndex=0;
+let beltStorageSynced=true;
+
+function readBeltRecords(raw){
+  let data;
+  try{data=JSON.parse(raw);}catch{return emptyBeltRecords();}
+  return beltDistances.map((_,i)=>{
+    const row=data?.[i];
+    return Array.isArray(row) && row.length===beltTaxa.length &&
+      row.every(n=>Number.isSafeInteger(n)&&n>=0)?row:null;
+  });
 }
-function loadTransect(){
-  try{
-    const data=JSON.parse(localStorage.getItem(trKeyName));
-    if(data?.v===2 && Number.isInteger(data.seed) && [0,1,2].includes(data.stage) &&
-      Number.isInteger(data.index) && data.index>=0 && data.index<trSegmentCount &&
-      Array.isArray(data.saved) && data.saved.length===trSegmentCount &&
-      Array.isArray(data.present) && data.present.length===trSegmentCount &&
-      data.present.every(list=>Array.isArray(list)&&list.every(k=>Number.isInteger(k)&&k>=0&&k<trTaxa.length))){
-      data.counts ??= Array.from({length:trSegmentCount},()=>({}));
-      data.counted ??= Array(trSegmentCount).fill(false);
-      const validPoints=Array.isArray(data.points) && data.points.length===data.stage &&
-        data.points.every(point=>[point?.x,point?.y].every(value=>Number.isFinite(value)&&value>=0&&value<=100));
-      if(!validPoints){
-        data.points=data.stage===2?[{x:19,y:52},{x:91,y:52}]:[];
-        if(data.stage===1)data.stage=0;
-      }
-      return data;
-    }
-  }catch{}
-  return newTransect();
+function beltStorageAvailable(available){
+  beltStorageSynced=available;
+  $("trStorage").textContent=available?"紀錄會儲存在目前的瀏覽器。":"瀏覽器無法保存紀錄。請在離開頁面前抄下數據。";
 }
-let trState=loadTransect();
-function saveTransect(){
-  try{localStorage.setItem(trKeyName,JSON.stringify(trState));$("trStorage").textContent="";}
-  catch{$("trStorage").textContent="此預覽只能暫存本頁進度，請在關閉頁面前抄下結果。";}
-}
-function touchesTransect(object){return object.y===50;}
-function trLayout(index){
-  // The seed fixes every organism on one laid line across revisits and reloads.
-  let n=(trState.seed+Math.imul(index+1,2654435761))>>>0;
-  function random(){n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296;}
-  const composition=[[3,0,0],[0,3,4],[0,1,4,1],[1,2,4],[1,2,5,2],[2,5,5]];
-  const neighbours=[[0,1,3,4],[0,1,2,3,4],[0,1,2,4,5]][Math.floor(index/2)];
-  const hits=composition[index].slice();
-  if(random()<.45)hits.push(hits[Math.floor(random()*hits.length)]);
-  const positions=[2,5,8,11,14,17];
-  for(let i=positions.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[positions[i],positions[j]]=[positions[j],positions[i]];}
-  const objects=hits.map((kind,i)=>({kind,dm:positions[i],y:50}));
-  for(let j=0;j<4;j++){
-    objects.push({kind:neighbours[Math.floor(random()*neighbours.length)],dm:2+j*5+Math.floor(random()*2),y:j%2===0?24:78});
+function storeBeltRecords(update){
+  if(beltStorageSynced){
+    try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{}
   }
-  return objects.map((o,id)=>({...o,id,angle:Math.floor(random()*110)-55}));
+  beltRecords=update(beltRecords);
+  try{
+    localStorage.setItem(beltKey,JSON.stringify(beltRecords));
+    beltStorageAvailable(true);
+  }catch{beltStorageAvailable(false);}
 }
-function trDistance(index,obj){return ((index*trLength*10+obj.dm)/10).toFixed(1);}
-function trBounds(i){return i*trLength+"–"+(i+1)*trLength+" m";}
-function trFeedback(message,isError=false){
-  $("trFeedback").textContent=message;$("trFeedback").classList.toggle("error",isError);
+function beltThumb(kind){
+  if(kind<species.length)return thumb(kind);
+  const img=new Image();
+  img.src=beltImages[kind];img.alt="";img.draggable=false;
+  return img;
 }
-let trPlacementHint="";
-let trCursor={x:50,y:50};
-function positionMapMarker(id,{x,y}){
-  const marker=$(id);
-  marker.style.left=x+"%";marker.style.top=y+"%";
+function showBeltOrganism(kind){
+  const taxon=beltTaxa[kind];
+  $("trLoupeName").textContent=taxon.name;
+  $("trLoupeImg").src=beltImages[kind];
+  $("trLoupeImg").alt=taxon.name;
+  $("trLoupeHint").textContent=taxon.detail;
+  $("trLoupe").showModal();
+}
+function renderBeltOrganisms(){
+  const objects=$("trObjects");
+  objects.replaceChildren();
+  $("trGround").style.backgroundPosition=(beltIndex*25)+"% center";
+  let placed=0;
+  beltAbundance[beltIndex].forEach((count,kind)=>{
+    for(let i=0;i<count;i++){
+      const cell=beltCells[(placed+beltIndex*5)%beltCells.length];
+      const position=cell%6+.5+((cell*3)%5-2)*.07;
+      const row=Math.floor(cell/6)+.5+((cell*2)%5-2)*.07;
+      const button=element("button","beltOrganism");
+      const img=beltThumb(kind);
+      button.type="button";
+      button.style.left=(8+position/6*84)+"%";
+      button.style.top=(8+row/6*84)+"%";
+      img.style.transform="rotate("+((cell*19+kind*7)%75-37)+"deg)";
+      button.setAttribute("aria-label","放大觀察"+beltTaxa[kind].name);
+      button.onclick=()=>showBeltOrganism(kind);
+      button.append(img);
+      objects.append(button);
+      placed++;
+    }
+  });
+}
+function renderBeltStatus(){
+  const completed=beltRecords.filter(Boolean).length;
+  $("trProgress").textContent="已記錄 "+completed+" / "+beltDistances.length+" 個樣方";
+  for(const [i,button] of Array.from($("trStations").children).entries()){
+    const recorded=Boolean(beltRecords[i]);
+    button.dataset.recorded=String(recorded);
+    button.setAttribute("aria-pressed",String(i===beltIndex));
+    button.setAttribute("aria-label",beltDistances[i]+" 米樣方（"+(recorded?"已記錄":"尚未記錄")+"）");
+  }
+  $("trSave").textContent=beltRecords[beltIndex]?"儲存修訂":"儲存本樣方";
+  $("trNext").hidden=!beltRecords[beltIndex];
+  $("trNext").textContent=completed===beltDistances.length?"查看全部紀錄":"下一個未記錄樣方";
+}
+function renderBeltResults(){
+  const table=element("table","beltTable");
+  table.setAttribute("aria-label","五個樣方的生物個體數");
+  const head=table.createTHead().insertRow();
+  for(const name of ["生物",...beltDistances.map(distance=>distance+" m")]){
+    const cell=element("th","",name);
+    cell.scope="col";
+    head.append(cell);
+  }
+  const body=table.createTBody();
+  beltTaxa.forEach((taxon,kind)=>{
+    const row=body.insertRow();
+    const label=element("th","",taxon.name);
+    label.scope="row";
+    row.append(label);
+    for(const record of beltRecords){
+      const cell=row.insertCell();
+      cell.textContent=record?record[kind]:"—";
+      if(!record)cell.className="pending";
+    }
+  });
+  $("trMatrix").replaceChildren(table);
+}
+function beltFeedback(message="",isError=false){
+  $("trFeedback").textContent=message;
+  $("trFeedback").classList.toggle("error",isError);
 }
 function renderTransect(){
-  const {stage,index,saved,points}=trState;
-  const [first,second]=points;
-  $("trPickPoint").hidden=stage===2;
-  $("trFirstPoint").hidden=!first;$("trSecondPoint").hidden=!second;
-  $("trRope").toggleAttribute("hidden",!second);
-  $("trKeyboardPoint").hidden=stage===2;
-  positionMapMarker("trKeyboardPoint",trCursor);
-  if(first){
-    positionMapMarker("trFirstPoint",first);
-    $("trFirstPoint").textContent=second?"0 m":"1";
-  }
-  if(second){
-    positionMapMarker("trSecondPoint",second);
-    $("trSecondPoint").textContent="12 m";
-    const line=$("trOverviewLine");
-    line.setAttribute("x1",first.x);line.setAttribute("y1",first.y);
-    line.setAttribute("x2",second.x);line.setAttribute("y2",second.y);
-  }
-  $("trMapStep").textContent=trPlacementHint?"請重新選擇兩點":["在地圖上選擇第一點","在地圖上選擇第二點","樣線已鋪設"][stage];
-  $("trMapHint").textContent=trPlacementHint||["要比較由近海至近陸的生物分布，請在地圖上點選兩個位置。","再點選另一個位置作為樣線的另一端。","沿這條由近海至近陸的 12 m 樣線逐段觀察，每段長 2 m。"][stage];
-  $("trWork").hidden=stage!==2;$("trResults").hidden=stage!==2;$("trMapPosition").hidden=stage!==2;
-  if(stage!==2)return;
-  const fraction=(index+.5)/trSegmentCount;
-  positionMapMarker("trMapPosition",{x:first.x+(second.x-first.x)*fraction,y:first.y+(second.y-first.y)*fraction});
-  const counted=trState.counted.filter(Boolean).length;
-  $("trProgress").textContent=counted+" / 6 段已核對數量";
-  $("trSegmentTitle").textContent=trBounds(index)+" · "+landmarks[Math.floor(index/2)];
-  [...$("trSegments").children].forEach((b,i)=>{
-    b.textContent=trBounds(i)+(trState.counted[i]?" ✓":saved[i]?" · 待補數量":"");b.setAttribute("aria-pressed",String(i===index));
+  $("trPlotTitle").textContent=beltDistances[beltIndex]+" 米樣方 · "+beltHabitats[beltIndex];
+  renderBeltOrganisms();
+  const values=beltDrafts[beltIndex]||beltRecords[beltIndex]||[];
+  $("trInputs").replaceChildren();
+  beltTaxa.forEach((taxon,kind)=>{
+    const label=element("label","beltInput");
+    const input=element("input");
+    input.type="number";input.min="0";input.step="1";input.required=true;input.inputMode="numeric";
+    input.value=values[kind]??"";
+    input.setAttribute("aria-describedby","trCountHint");
+    label.append(beltThumb(kind),element("span","",taxon.name),input);
+    $("trInputs").append(label);
   });
-  const objects=trLayout(index),selected=trState.present[index],locked=trState.counted[index];
-  $("trGround").style.backgroundPosition=(index*19)+"% center";
-  $("trObjects").replaceChildren();$("trChoices").replaceChildren();
-  for(const o of objects){
-    const b=element("button","trAnimal"),img=trThumb(o.kind),sp=trTaxa[o.kind];
-    b.classList.toggle("trContact",touchesTransect(o));
-    b.type="button";b.style.left=o.dm*5+"%";b.style.top=o.y+"%";
-    img.style.transform="rotate("+o.angle+"deg)";b.append(img);
-    b.setAttribute("aria-label","放大觀察："+sp.name+"，"+trDistance(index,o)+" 米，"+(touchesTransect(o)?"與樣繩接觸":o.y<50?"位於樣繩上方":"位於樣繩下方"));
-    b.onclick=()=>{
-      $("trLoupeName").textContent=sp.name;$("trLoupeImg").src=trImages[o.kind];$("trLoupeImg").alt=sp.name;
-      $("trLoupeHint").textContent=sp.detail;$("trLoupe").showModal();
-    };
-    $("trObjects").append(b);
+  beltFeedback();
+  renderBeltStatus();
+  renderBeltResults();
+}
+function focusBeltHeading(id){
+  const heading=$(id);
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start"});
+}
+function selectBeltPlot(index){
+  if(beltIndex!==index){
+    beltIndex=index;
+    renderTransect();
   }
-  $("trRuler").replaceChildren();
-  for(let j=0;j<=4;j++)$("trRuler").append(element("span","",(index*trLength+j*.5)+" m"));
-  trTaxa.forEach((sp,k)=>{
-    const row=element("div","trEntry"),label=element("label","trTaxon"),box=element("input");
-    const countLabel=element("label","trCount"),input=element("input");
-    input.type="number";input.min="1";input.step="1";input.inputMode="numeric";input.required=true;
-    input.id="trCount-"+k;input.value=trState.counts[index][k]??"";input.readOnly=locked;
-    input.setAttribute("aria-label",sp.name+"接觸樣繩的個體數");
-    countLabel.hidden=!selected.includes(k);
-    countLabel.append(element("span","","數量"),input,element("span","","個"));
-    input.oninput=()=>{
-      trState.counts[index][k]=input.value;
-      input.removeAttribute("aria-invalid");saveTransect();trFeedback("");
-    };
-    box.type="checkbox";box.checked=selected.includes(k);box.disabled=saved[index];
-    box.onchange=()=>{
-      trState.present[index]=[...$("trChoices").querySelectorAll('input[type="checkbox"]')].flatMap((checkbox,i)=>checkbox.checked?[i]:[]);
-      countLabel.hidden=!box.checked;
-      if(!box.checked){delete trState.counts[index][k];input.value="";input.removeAttribute("aria-invalid");}
-      saveTransect();trFeedback("");
-    };
-    label.append(box,trThumb(k),element("span","",sp.name));row.append(label,countLabel);$("trChoices").append(row);
-  });
-  $("trSave").hidden=locked;$("trNext").hidden=!locked;
-  $("trNext").textContent=counted===6?"查看分段紀錄":"下一個未完成線段 →";
-  trFeedback(locked?"本段的出現紀錄及數量已核對。":saved[index]?"請補填舊紀錄中的個體數。":"");
-  renderTrResults();
+  focusBeltHeading("trPlotTitle");
 }
-function checkTransect(){
-  const i=trState.index,selected=trState.present[i];
-  if(trState.counted[i]||trState.stage!==2)return;
-  const observed=new Map();
-  for(const object of trLayout(i)){
-    if(touchesTransect(object))observed.set(object.kind,(observed.get(object.kind)||0)+1);
-  }
-  const extra=selected.find(k=>!observed.has(k));
-  if(extra!==undefined){trFeedback("請再檢查「"+trTaxa[extra].name+"」：有沒有個體真正碰到這段白繩？",true);return;}
-  if(selected.length!==observed.size){trFeedback("還有一種或以上接觸白繩的生物未被勾選。請沿繩再觀察一次。",true);return;}
-  for(const k of selected){
-    const input=$("trCount-"+k);
-    if(!input.validity.valid||input.valueAsNumber!==observed.get(k)){
-      input.setAttribute("aria-invalid","true");input.focus();
-      const instruction=input.validity.valid?"請重新點算與白繩接觸的個體。":"請填寫大於 0 的整數。";
-      trFeedback(trTaxa[k].name+"："+instruction,true);return;
-    }
-  }
-  trState.counts[i]=Object.fromEntries(selected.map(k=>[k,$("trCount-"+k).valueAsNumber]));
-  trState.saved[i]=true;trState.counted[i]=true;saveTransect();renderTransect();
-  announce("已記錄 "+trBounds(i)+" 線段。");
-}
-function presenceTable(taxa,saved,present,counts,counted){
-  const t=element("table","trPresence");
-  t.createCaption().textContent=counts?"各線段的生物出現及點算紀錄（近海 → 近陸）":"各線段的生物出現紀錄（近海 → 近陸）";
-  const maxCount=counts?Math.max(1,...counts.flatMap((values,i)=>counted[i]?Object.values(values):[])):1;
-  const head=t.createTHead(),zonesRow=head.insertRow(),first=element("th","","生物");first.rowSpan=2;first.scope="col";zonesRow.append(first);
-  landmarks.forEach(name=>{const th=element("th","",name);th.colSpan=2;th.scope="colgroup";zonesRow.append(th);});
-  const segments=head.insertRow();
-  for(let i=0;i<trSegmentCount;i++){const th=element("th","",trBounds(i));th.scope="col";segments.append(th);}
-  const body=t.createTBody();
-  taxa.forEach((sp,k)=>{
-    const row=body.insertRow(),name=element("th","",sp.name);name.scope="row";row.append(name);
-    for(let i=0;i<trSegmentCount;i++){
-      const cell=row.insertCell(),seen=present[i].includes(k);
-      cell.className=saved[i]?(seen?"seen":"absent"):"pending";
-      cell.textContent=saved[i]?(seen?"✓ 出現":"未見"):"待觀察";
-      if(counts && saved[i]){
-        if(counted[i] && seen){
-          const count=counts[i][k];
-          const bar=element("span","trCountBar");
-          bar.style.width=(count/maxCount*100)+"%";bar.setAttribute("aria-hidden","true");
-          cell.replaceChildren(element("b","",count+" 個"),bar);
-        }else if(seen)cell.textContent="出現・待補數量";
-      }
-    }
-  });
-  return t;
-}
-function renderTrResults(){
-  $("trMatrix").replaceChildren(presenceTable(trTaxa,trState.saved,trState.present,trState.counts,trState.counted));
-}
-function showLegacyTransect(){
-  let old;
-  try{old=JSON.parse(localStorage.getItem("hk-mangrove-transect.v1"));}catch{return;}
-  if(old?.v!==1 || !Array.isArray(old.saved) || !Array.isArray(old.choices) || !old.saved.some(Boolean))return;
-  const content=$("trPrevContent"),present=old.choices.map(choice=>Object.values(choice));
-  content.append(element("p","trSmall","下表整理上次考察已儲存的三類生物。"),presenceTable(species,old.saved,present));
-  
-  $("trPrevious").hidden=false;
-}
-$("trTab").onclick=()=>switchTab(false,true);
-$("trAerial").src=assets.transectMap;$("trGround").style.backgroundImage="url("+assets.mud+")";
-$("trCloseLoupe").onclick=()=>$("trLoupe").close();
-showLegacyTransect();
-for(let i=0;i<trSegmentCount;i++){
-  const b=element("button");b.onclick=()=>{trState.index=i;saveTransect();renderTransect();};$("trSegments").append(b);
-}
-function selectTransectPoint(point){
-  if(trState.stage===2)return;
-  trPlacementHint="";
-  if(trState.stage===0){
-    trState.points=[point];
-    trState.stage=1;
-  }else{
-    const [nearSea,nearLand]=[trState.points[0],point].sort((a,b)=>a.x-b.x);
-    if(nearSea.x<14){
-      trPlacementHint="其中一端太靠海。試把近海的一端放在露出的泥灘上。";
-    }else if(nearLand.x-nearSea.x<36 || nearSea.x>40 || nearLand.x<68){
-      trPlacementHint="這條樣線未能橫跨不同生境。試把兩端分別放在近海泥灘和近陸紅樹植被，中間穿過林緣。";
-    }
-    trState.stage=trPlacementHint?0:2;
-    trState.points=trPlacementHint?[]:[nearSea,nearLand];
-  }
-  saveTransect();renderTransect();
-  if(trState.stage===2){
-    $("trWork").scrollIntoView({block:"start"});
-    $("trSegments").children[0].focus({preventScroll:true});
-  }
-}
-$("trPickPoint").onclick=event=>{
-  if(event.detail===0){selectTransectPoint(trCursor);return;}
-  const rect=event.currentTarget.getBoundingClientRect();
-  selectTransectPoint({x:(event.clientX-rect.left)/rect.width*100,y:(event.clientY-rect.top)/rect.height*100});
-};
-$("trPickPoint").onkeydown=event=>{
-  const direction={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
-  if(!direction)return;
+function saveBeltPlot(event){
   event.preventDefault();
-  const [dx,dy]=direction;
-  trCursor={x:Math.min(95,Math.max(5,trCursor.x+dx)),y:Math.min(95,Math.max(5,trCursor.y+dy))};
-  positionMapMarker("trKeyboardPoint",trCursor);
+  const inputs=Array.from($("trInputs").querySelectorAll("input"));
+  const invalid=inputs.findIndex(input=>!input.validity.valid||!Number.isSafeInteger(input.valueAsNumber));
+  if(invalid!==-1){
+    inputs[invalid].setAttribute("aria-invalid","true");
+    beltFeedback("請為「"+beltTaxa[invalid].name+"」填寫 0 或正整數。",true);
+    inputs[invalid].focus();
+    return;
+  }
+  const counts=inputs.map(input=>input.valueAsNumber);
+  storeBeltRecords(records=>records.map((record,i)=>i===beltIndex?counts:record));
+  beltDrafts[beltIndex]=null;
+  renderBeltStatus();
+  renderBeltResults();
+  beltFeedback("已儲存 "+beltDistances[beltIndex]+" 米樣方。頁面下方的紀錄已更新。");
+}
+function showLineTransectArchive(){
+  // The old observations measured contact with a tape and cannot be used as quadrat counts.
+  for(const [key,taxa,version] of [
+    ["hk-mangrove-transect.presence.v2",beltTaxa,2],
+    ["hk-mangrove-transect.v1",species,1]
+  ]){
+    let data;
+    try{data=JSON.parse(localStorage.getItem(key));}catch{continue;}
+    if(data?.v!==version||!Array.isArray(data.saved)||!data.saved.slice(0,6).some(Boolean))continue;
+    const table=element("table");
+    table.createCaption().textContent=version===2?"12 米樣線的出現及點算紀錄":"舊版 12 米樣線的出現紀錄";
+    const head=table.createTHead().insertRow();
+    head.append(element("th","","生物"));
+    for(let i=0;i<6;i++)head.append(element("th","",i*2+"–"+(i+1)*2+" m"));
+    const body=table.createTBody();
+    taxa.forEach((taxon,kind)=>{
+      const row=body.insertRow();
+      const label=element("th","",taxon.name);
+      label.scope="row";
+      row.append(label);
+      for(let i=0;i<6;i++){
+        const present=version===2?data.present?.[i]:Object.values(data.choices?.[i]||{});
+        const seen=Array.isArray(present)&&present.includes(kind);
+        const count=data.counted?.[i]&&data.counts?.[i]?.[kind];
+        row.insertCell().textContent=!data.saved[i]?"—":seen?(count||"出現"):"未見";
+      }
+    });
+    $("trPrevContent").append(table);
+    $("trPrevious").hidden=false;
+  }
+}
+
+try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{beltStorageAvailable(false);}
+$("trTab").onclick=()=>switchTab(false,true);
+$("trAerial").src=assets.transectMap;
+$("trGround").style.backgroundImage="url("+assets.mud+")";
+$("trCloseLoupe").onclick=()=>$("trLoupe").close();
+beltDistances.forEach((distance,index)=>{
+  const button=element("button","beltStation");
+  button.type="button";
+  button.append(element("span","",distance+" m"));
+  button.style.left=(20+71*distance/beltLength)+"%";
+  button.onclick=()=>selectBeltPlot(index);
+  $("trStations").append(button);
+});
+$("trForm").noValidate=true;
+$("trForm").onsubmit=saveBeltPlot;
+$("trInputs").oninput=event=>{
+  beltDrafts[beltIndex]=Array.from($("trInputs").querySelectorAll("input"),input=>input.value);
+  event.target.removeAttribute("aria-invalid");
+  beltFeedback();
 };
-$("trSave").onclick=checkTransect;
 $("trNext").onclick=()=>{
-  const next=Array.from({length:6},(_,j)=>(trState.index+j+1)%6).find(i=>!trState.counted[i]);
-  if(next===undefined){$("trResults").scrollIntoView({block:"start"});return;}
-  trState.index=next;saveTransect();renderTransect();$("trWork").scrollIntoView({block:"start"});
+  const next=beltDistances.map((_,i)=>(beltIndex+i+1)%beltDistances.length).find(i=>!beltRecords[i]);
+  if(next===undefined)focusBeltHeading("trResultsTitle");
+  else selectBeltPlot(next);
 };
-$("trReset").onclick=()=>$("trResetDialog").showModal();$("trCancel").onclick=()=>$("trResetDialog").close();
-$("trConfirm").onclick=()=>{trState=newTransect();trPlacementHint="";trCursor={x:50,y:50};saveTransect();$("trResetDialog").close();renderTransect();$("trPickPoint").focus();};
+$("trReset").onclick=()=>$("trResetDialog").showModal();
+$("trCancel").onclick=()=>$("trResetDialog").close();
+$("trConfirm").onclick=()=>{
+  storeBeltRecords(emptyBeltRecords);
+  beltDrafts=emptyBeltRecords();
+  beltIndex=0;
+  $("trResetDialog").close();
+  renderTransect();
+  announce("樣帶調查已重置。");
+};
+showLineTransectArchive();
+window.addEventListener("storage",event=>{
+  if(!beltStorageSynced || (event.key!==beltKey && event.key!==null))return;
+  try{beltRecords=readBeltRecords(localStorage.getItem(beltKey));}catch{return;}
+  if(!$("transect").hidden)renderTransect();
+});
 if(location.hash==="#transect")switchTab(false,true);
 else if(location.hash==="#quadrat-records")switchTab(true);
 </script></body></html>

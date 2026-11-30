@@ -96,6 +96,22 @@
   .beltInput{grid-template-columns:28px 1fr 65px}
   .beltInput img{width:28px}
 }
+/* Touch controls for tablets and phones */
+.beltTouchStations{display:none}
+@media(any-pointer:coarse){
+  .tab,.primary,.secondary,.close,.pancontrols button,.zone,#sessions{min-height:44px;touch-action:manipulation}
+  .close,.pancontrols button{min-width:44px}
+  .pancontrols input{width:clamp(85px,16vw,160px);min-height:44px}
+  #countForm input,.beltInput input,#sessions{font-size:16px}
+  #countForm input,.beltInput input{min-height:44px}
+  .beltTouchStations{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:12px}
+  .beltTouchStations button{background:var(--white);font-weight:700}
+  .beltTouchStations button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+  .beltTouchStations button[data-recorded=true]::after{content:" ✓"}
+  .beltForm .bookActions{gap:10px}
+  dialog{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+  #inspect .dialogTop{position:sticky;top:0;z-index:2;background:var(--white);padding-block:4px}
+}
 </style></head>
 <body>
 <header><div class="wrap mast"><div class="brand"><span class="brandmark" aria-hidden="true">⌗</span>生態研習室</div><nav aria-label="主要頁面"><button id="fieldTab" class="tab active" aria-current="page">樣方</button><button id="trTab" class="tab">樣帶</button><button id="bookTab" class="tab">樣方紀錄 <span id="badge">0</span></button></nav></div></header>
@@ -139,6 +155,7 @@
         <p id="trMapHint">在地圖上點一下靠海、露出水面的泥灘。</p>
       </div>
       <p class="beltMapScale">樣帶長 30 米，每隔 5 米設置一個 1 m × 1 m 樣方，包括兩端。</p>
+      <div id="trTouchStations" class="beltTouchStations" role="group" aria-label="按距離選擇樣方" hidden></div>
       <span id="trMapKeys" class="sr">使用方向鍵移動準星，按 Enter 或空白鍵選點。</span>
     </div>
   </section>
@@ -334,6 +351,7 @@ function renderTally(container,owner){
   });
   container.replaceChildren(grid,element("p","bookTip","點算以個體為單位。每區完成三次後，平均密度（個/m²）＝該區同類生物總數 ÷ 0.75 m²。"));
 }
+const touchSurvey=matchMedia("(any-pointer: coarse)");
 function render(){
   const n=survey.samples.length,z=survey.selected,s=sampleForZone();
   const completed=zoneSamples(survey,z).length;
@@ -349,7 +367,7 @@ function render(){
     $("land").alt=zoneDescriptions[z];
   }
   $("step").textContent=n===totalSamples?"九次採樣已完成":completed===perZone?zones[z]+" 區三次採樣已完成":zones[z]+" 區 · 第 "+(completed+1)+" 次採樣";
-  $("guidance").textContent=n===totalSamples?"查看九個樣方的紀錄，比較三區各類生物的平均密度。":s?.counts?"可用右側按鈕前往其他區域繼續採樣。":s?"點選泥灘上的樣方，近看並記錄生物數目。":"按住下方樣方向上滑動並放開，在本區隨機抽取一個新落點。";
+  $("guidance").textContent=n===totalSamples?"查看九個樣方的紀錄，比較三區各類生物的平均密度。":s?.counts?"可用右側按鈕前往其他區域繼續採樣。":s?"點選泥灘上的樣方，近看並記錄生物數目。":touchSurvey.matches?"點按「拋出樣方」，或按住圖中樣方向上滑動並放開。":"按住下方樣方向上滑動並放開，在本區隨機抽取一個新落點。";
   zones.forEach((name,i)=>{
     const b=$("zones").children[i],count=zoneSamples(survey,i).length;
     b.classList.toggle("sel",z===i);b.disabled=busy;b.setAttribute("aria-pressed",String(z===i));
@@ -357,8 +375,8 @@ function render(){
     b.setAttribute("aria-label",name+" 區，"+landmarks[i]+"，已完成 "+count+" 次"+(survey.drafts[i]?"，有樣方待點算":""));
   });
   $("throwTool").hidden=!!s;$("swipeHint").hidden=!!s;
-  $("act").hidden=!s;$("act").disabled=busy;
-  $("act").textContent=n===totalSamples?"查看採樣紀錄 →":s?.counts?"覆核第 3 次樣方":"觀察樣方 →";
+  $("act").hidden=!s&&!touchSurvey.matches;$("act").disabled=busy;
+  $("act").textContent=n===totalSamples?"查看採樣紀錄 →":s?.counts?"覆核第 3 次樣方":s?"觀察樣方 →":"拋出樣方";
   $("ground").hidden=!s;
   if(s){
     const pos=scenePosition(s);
@@ -511,7 +529,8 @@ $("returnField").onclick=()=>switchTab(false);$("sessions").onchange=e=>{chosenB
 $("newSurvey").onclick=()=>{if(survey.samples.length<totalSamples)return;survey=makeSurvey();historyList.unshift(survey);chosenBook=survey.id;persist(survey);pan=.5;switchTab(false);};
 $("act").onclick=()=>{
   if(survey.samples.length===totalSamples){chosenBook=survey.id;switchTab(true);}
-  else inspect(sampleForZone(),survey);
+  else if(sampleForZone())inspect(sampleForZone(),survey);
+  else toss();
 };
 $("ground").onclick=()=>inspect(sampleForZone(),survey);
 zones.forEach((name,i)=>{
@@ -650,11 +669,13 @@ function renderBeltOrganisms(){
 function renderBeltStatus(){
   const completed=beltRecords.filter(Boolean).length;
   $("trProgress").textContent="已記錄 "+completed+" / "+beltDistances.length+" 個樣方";
-  for(const [i,button] of Array.from($("trStations").children).entries()){
-    const recorded=Boolean(beltRecords[i]);
-    button.dataset.recorded=String(recorded);
-    button.setAttribute("aria-pressed",String(i===beltIndex));
-    button.setAttribute("aria-label",beltDistances[i]+" 米樣方（"+(recorded?"已記錄":"尚未記錄")+"）");
+  for(const group of ["trStations","trTouchStations"]){
+    Array.from($(group).children).forEach((button,i)=>{
+      const recorded=Boolean(beltRecords[i]);
+      button.dataset.recorded=String(recorded);
+      button.setAttribute("aria-pressed",String(i===beltIndex));
+      button.setAttribute("aria-label",beltDistances[i]+" 米樣方（"+(recorded?"已記錄":"尚未記錄")+"）");
+    });
   }
   $("trSave").textContent=beltRecords[beltIndex]?"儲存修訂":"儲存本樣方";
   $("trNext").hidden=!beltRecords[beltIndex];
@@ -817,6 +838,7 @@ function renderBeltPlacement(){
   beltPicker.hidden=placed;
   $("trLine").hidden=!placed;
   $("trStations").hidden=!placed;
+  $("trTouchStations").hidden=!placed;
   $("trWork").hidden=!placed;
   $("trRelayout").hidden=!beltStart;
   $("trResults").hidden=!placed&&!beltRecords.some(Boolean);
@@ -888,6 +910,10 @@ beltDistances.forEach((distance,index)=>{
   button.append(element("span","beltFrameMark"),element("span","beltDistance",distance+" m"));
   button.onclick=()=>selectBeltPlot(index);
   $("trStations").append(button);
+  const touchButton=element("button","secondary",distance+" m");
+  touchButton.type="button";
+  touchButton.onclick=button.onclick;
+  $("trTouchStations").append(touchButton);
 });
 $("trForm").noValidate=true;
 $("trForm").onsubmit=saveBeltPlot;

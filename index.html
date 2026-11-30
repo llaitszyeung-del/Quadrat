@@ -79,6 +79,19 @@
 .beltTable th:first-child{text-align:left;width:25%;padding-left:8px}
 .beltTable tbody td{background:#f2f5ea;color:var(--forest);font-weight:700}
 .beltTable td.pending{background:transparent;color:var(--dim);font-weight:400}
+.beltKite{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.beltKite h3{margin-bottom:4px}
+.kiteGrid{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:clamp(6px,2vw,20px);margin-top:12px;max-width:1000px}
+.kiteAxis{grid-column:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;color:var(--dim);font-size:clamp(11px,1.6vw,14px);font-variant-numeric:tabular-nums}
+.kiteTaxon{font-size:clamp(12px,1.7vw,15px);font-weight:700;color:var(--ink)}
+.kiteRow{position:relative;height:54px}
+.kiteRow svg{display:block;width:100%;height:100%;overflow:visible}
+.kiteGuide,.kiteBaseline,.kiteShape,.kiteSample{vector-effect:non-scaling-stroke}
+.kiteGuide{stroke:var(--line)}
+.kiteBaseline{stroke:#a6b6a9;stroke-dasharray:3 4}
+.kiteShape{fill:var(--kite-color);fill-opacity:.2;stroke:var(--kite-color);stroke-width:1.4;stroke-linejoin:round}
+.kiteSample{stroke:var(--kite-color);stroke-width:1.3}
+.kitePoint{position:absolute;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:var(--kite-color)}
 .beltArchive{overflow-x:auto;margin-top:8px}
 .beltArchive table{margin-top:12px}
 .beltArchive caption{text-align:left;font-weight:700}
@@ -187,6 +200,12 @@
     <div class="beltHeading"><h2 id="trResultsTitle" tabindex="-1">樣帶調查紀錄</h2></div>
     <p class="beltHint">各樣方由近海至近陸排列。「—」代表尚未記錄，0 代表樣方內未見該類生物。</p>
     <div class="beltResultsScroll" id="trMatrix"></div>
+    <section class="beltKite" aria-labelledby="trKiteTitle">
+      <h3 id="trKiteTitle">鳶形圖</h3>
+      <p id="trKiteEmpty" class="beltHint">儲存樣方紀錄後，這裏會顯示鳶形圖。</p>
+      <p id="trKiteHint" class="beltHint" hidden>每列代表一類生物，各列使用同一寬度比例。圖形越寬，個體數越多。已記錄的 0 以中線上的點表示。</p>
+      <div id="trKite" class="kiteGrid" aria-hidden="true" hidden></div>
+    </section>
     <p id="trStorage" class="bookTip" role="status">紀錄會儲存在目前的瀏覽器。</p>
   </section>
 
@@ -680,6 +699,63 @@ function renderBeltStatus(){
   $("trNext").hidden=!beltRecords[beltIndex];
   $("trNext").textContent=completed===beltDistances.length?"查看全部紀錄":"下一個未記錄樣方";
 }
+function kiteSvg(tag,attributes){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [name,value] of Object.entries(attributes))node.setAttribute(name,value);
+  return node;
+}
+function renderBeltKite(){
+  const chart=$("trKite");
+  chart.replaceChildren();
+  const recorded=beltRecords.filter(Boolean);
+  $("trKiteEmpty").hidden=Boolean(recorded.length);
+  $("trKiteHint").hidden=!recorded.length;
+  chart.hidden=!recorded.length;
+  if(!recorded.length)return;
+
+  const axis=element("div","kiteAxis");
+  beltDistances.forEach(distance=>axis.append(element("span","",distance+" m")));
+  chart.append(axis);
+
+  const mid=27,step=100,span=beltDistances.length*step;
+  const peak=Math.max(1,...recorded.flat());
+  const palette=["#81602d","#8c536d","#3a704a","#167484","#b35c33","#5665a3"];
+  beltTaxa.forEach((taxon,kind)=>{
+    const name=element("div","kiteTaxon",taxon.name);
+    const row=element("div","kiteRow");
+    row.style.setProperty("--kite-color",palette[kind]);
+    const svg=kiteSvg("svg",{viewBox:"0 0 "+span+" 54",preserveAspectRatio:"none"});
+    const x=i=>(i+.5)*step;
+    for(const i of beltDistances.keys()){
+      svg.append(kiteSvg("line",{class:"kiteGuide",x1:x(i),x2:x(i),y1:0,y2:54}));
+    }
+    svg.append(kiteSvg("line",{class:"kiteBaseline",x1:x(0),x2:x(beltDistances.length-1),y1:mid,y2:mid}));
+
+    // Each run ends at a missing observation so the shape never bridges a gap.
+    let run=[];
+    const drawRun=()=>{
+      if(run.length>1 && run.some(p=>p.half>0)){
+        const upper=run.map(p=>p.x+","+(mid-p.half));
+        const lower=run.slice().reverse().map(p=>p.x+","+(mid+p.half));
+        svg.append(kiteSvg("polygon",{class:"kiteShape",points:[...upper,...lower].join(" ")}));
+      }
+      run=[];
+    };
+    beltRecords.forEach((record,i)=>{
+      if(!record){drawRun();return;}
+      const half=record[kind]/peak*21;
+      run.push({x:x(i),half});
+      const point=element("span","kitePoint");
+      point.style.left=((i+.5)/beltDistances.length*100)+"%";
+      row.append(point);
+      if(half)svg.append(kiteSvg("line",{class:"kiteSample",x1:x(i),x2:x(i),y1:mid-half,y2:mid+half}));
+    });
+    drawRun();
+    row.prepend(svg);
+    chart.append(name,row);
+  });
+}
+
 function renderBeltResults(){
   const table=element("table","beltTable");
   table.setAttribute("aria-label","七個樣方的生物個體數");
@@ -702,6 +778,7 @@ function renderBeltResults(){
     }
   });
   $("trMatrix").replaceChildren(table);
+  renderBeltKite();
 }
 function beltFeedback(message="",isError=false){
   $("trFeedback").textContent=message;

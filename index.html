@@ -29,8 +29,9 @@
 .beltHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
 .beltHeading h2:focus,.beltCard h2:focus{outline:none}
 .beltHint{font-size:14px}
-.beltMap{position:relative;isolation:isolate;height:clamp(235px,min(37vw,52svh),540px);background:#788b75;overflow:hidden}
-#trAerial{display:block;width:calc(100% / .79);max-width:none;height:100%;object-fit:fill;pointer-events:none}
+.beltMapCard{width:min(100%,clamp(420px,61svh,640px));margin-inline:auto}
+.beltMap{position:relative;isolation:isolate;background:#788b75;overflow:hidden}
+#trAerial{display:block;width:calc(100% / .79);max-width:none;height:auto;pointer-events:none}
 .beltLine{position:absolute;height:3px;transform:translateY(-50%) rotate(var(--angle));transform-origin:left center;background:#ffda83;box-shadow:0 0 0 1px #49341c;pointer-events:none}
 .beltShore{position:absolute;top:12px;padding:3px 8px;border-radius:5px;background:#1d3428ed;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
 .beltShore.sea{left:12px}.beltShore.land{right:12px}
@@ -118,7 +119,7 @@
     <p>沿 30 米樣帶由近海走向近陸，記錄七個樣方內的生物數量，比較各類生物在不同位置的分布。</p>
   </div>
 
-  <section class="card" aria-labelledby="trMapTitle">
+  <section class="card beltMapCard" aria-labelledby="trMapTitle">
     <div class="cardhead">
       <h2 id="trMapTitle">佈置樣帶</h2>
       <div class="sceneActions"><button type="button" class="secondary" id="trRelayout" hidden>重新佈置</button>

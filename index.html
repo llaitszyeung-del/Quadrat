@@ -88,6 +88,16 @@
 .kiteTaxon{font-size:clamp(12px,1.7vw,15px);font-weight:700;color:var(--ink)}
 .kiteRow{position:relative}
 .kiteRow svg{display:block;width:100%;height:auto;min-height:56px;overflow:visible}
+@media (orientation:landscape) and (any-pointer:coarse){
+  .kiteGrid{
+    --kite-row-budget:clamp(36px,calc((100svh - 168px) / 6),76px);
+    grid-template-columns:76px minmax(0,1fr);
+    column-gap:12px;
+    max-width:calc(104px + var(--kite-row-budget) * var(--kite-view-ratio));
+    margin-inline:auto;
+  }
+  .kiteRow svg{min-height:0}
+}
 .kiteGuide,.kiteMajorGuide,.kiteBaseline,.kiteShape,.kiteSample{vector-effect:non-scaling-stroke}
 .kiteGuide{fill:none;stroke:#d4ddd2;stroke-width:.65}
 .kiteMajorGuide{fill:none;stroke:#a3b3a5;stroke-width:.9}
@@ -721,6 +731,7 @@ function renderBeltKite(){
   $("trKiteUnit").textContent=countPerSquare.toLocaleString("zh-HK");
   const mid=Math.max(3,Math.ceil(peak/countPerSquare))+1;
   const height=mid*2,span=beltLength*2;
+  chart.style.setProperty("--kite-view-ratio",span/height);
   const position=i=>beltDistances[i]/beltLength*100+"%";
   const palette=["#81602d","#8c536d","#3a704a","#167484","#b35c33","#5665a3"];
 

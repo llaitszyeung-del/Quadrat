@@ -29,8 +29,8 @@
 .beltHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
 .beltHeading h2:focus,.beltCard h2:focus{outline:none}
 .beltHint{font-size:14px}
-.beltMap{position:relative;isolation:isolate;height:clamp(265px,44vw,660px);background:#788b75;overflow:hidden}
-#trAerial{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.beltMap{position:relative;isolation:isolate;height:clamp(235px,min(37vw,52svh),540px);background:#788b75;overflow:hidden}
+#trAerial{display:block;width:calc(100% / .79);max-width:none;height:100%;object-fit:fill;pointer-events:none}
 .beltLine{position:absolute;height:3px;transform:translateY(-50%) rotate(var(--angle));transform-origin:left center;background:#ffda83;box-shadow:0 0 0 1px #49341c;pointer-events:none}
 .beltShore{position:absolute;top:12px;padding:3px 8px;border-radius:5px;background:#1d3428ed;color:#fff;font-size:12px;font-weight:700;pointer-events:none}
 .beltShore.sea{left:12px}.beltShore.land{right:12px}
@@ -48,9 +48,11 @@
 #trPick:focus-visible{outline-offset:-4px}
 #trCursor{display:none;position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border:2px dashed white;border-radius:50%;box-shadow:0 0 0 1px #203624;pointer-events:none}
 #trPick:focus-visible #trCursor{display:block}
-.beltMapFoot{padding:11px 18px 13px}
-.beltMapFoot .error{color:#993e27;font-weight:650}
-.beltMapFoot p+p{margin-top:4px}
+.beltMapFoot{padding:14px 18px;background:#f0f4e7;border-top:1px solid var(--line)}
+.beltMapStep{color:var(--forest);font-size:clamp(19px,2.25vw,27px);font-weight:800;line-height:1.3}
+#trMapHint{margin-top:5px;font-size:clamp(14px,1.4vw,17px)}
+#trMapHint.error{color:#993e27;font-weight:700}
+.beltMapScale{margin-top:8px;font-size:13px}
 .beltWorkGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
 .beltObservation{margin:0;max-width:510px}
 .beltPlot{width:min(100%,430px);aspect-ratio:1;margin-inline:auto;border-radius:10px;padding:6%;display:grid;place-items:stretch;background-color:#887558;background-size:cover}
@@ -85,7 +87,7 @@
 @media(max-width:760px){
   .beltWorkGrid{grid-template-columns:1fr}
   .beltObservation{width:min(100%,430px);margin:auto}
-  .beltMapFoot{padding:9px 12px}
+  .beltMapFoot{padding:12px}
   .beltDistance{padding-inline:2px}
 }
 @media(max-width:420px){
@@ -123,16 +125,19 @@
       <button type="button" class="secondary" id="trReset">重置調查</button></div>
     </div>
     <div class="beltMap" id="trMap">
-      <img id="trAerial" alt="紅樹林俯視圖，海水和泥灘在左方，紅樹植被在右方。">
+      <img id="trAerial" alt="紅樹林俯視圖，左方是海水，中間是泥灘，右方是近陸林緣。">
       <span class="beltShore sea">近海</span><span class="beltShore land">近陸</span>
       <span id="trLine" class="beltLine" hidden aria-hidden="true"></span>
       <span id="trStartMarker" class="beltStartMarker" hidden aria-hidden="true">起點</span>
       <div id="trStations" role="group" aria-label="選擇樣方" hidden></div>
-      <button type="button" id="trPick" aria-label="選擇樣帶的起點" aria-describedby="trMapHint trMapKeys"><span id="trCursor" aria-hidden="true"></span></button>
+      <button type="button" id="trPick" aria-label="選擇樣帶的起點" aria-describedby="trMapStep trMapHint trMapKeys"><span id="trCursor" aria-hidden="true"></span></button>
     </div>
     <div class="beltMapFoot beltHint">
-      <p id="trMapHint" role="status">先點選近海泥灘作為起點，再點選近陸紅樹林作為終點。</p>
-      <p>樣帶長 30 米，每隔 5 米設置一個 1 m × 1 m 樣方，包括兩端。</p>
+      <div role="status" aria-atomic="true">
+        <p id="trMapStep" class="beltMapStep">第一步：選擇近海起點</p>
+        <p id="trMapHint">在地圖上點一下靠海、露出水面的泥灘。</p>
+      </div>
+      <p class="beltMapScale">樣帶長 30 米，每隔 5 米設置一個 1 m × 1 m 樣方，包括兩端。</p>
       <span id="trMapKeys" class="sr">使用方向鍵移動準星，按 Enter 或空白鍵選點。</span>
     </div>
   </section>
@@ -764,9 +769,11 @@ function showLineTransectArchive(){
 const beltMap=$("trMap");
 const beltPicker=$("trPick");
 let beltStart=null, beltEnd=null;
-let beltCursor={x:.30,y:.5};
+const seawardCursor={x:.37,y:.5};
+let beltCursor=seawardCursor;
 
-function beltMapMessage(message,error=false){
+function beltMapMessage(step,message,error=false){
+  $("trMapStep").textContent=step;
   $("trMapHint").textContent=message;
   $("trMapHint").classList.toggle("error",error);
 }
@@ -815,18 +822,22 @@ function renderBeltPlacement(){
   beltPicker.setAttribute("aria-label",beltStart?"選擇樣帶的終點":"選擇樣帶的起點");
   drawBeltMap();
 }
-function startBeltPlacement(message="先點選近海泥灘作為起點，再點選近陸紅樹林作為終點。",error=false){
+function startBeltPlacement(message="在地圖上點一下靠海、露出水面的泥灘。",error=false){
   beltStart=null;
   beltEnd=null;
-  beltCursor={x:.30,y:.5};
-  beltMapMessage(message,error);
+  beltCursor=seawardCursor;
+  beltMapMessage("第一步：選擇近海起點",message,error);
   renderBeltPlacement();
 }
 function pickBeltPoint(point){
   if(!beltStart){
+    if(point.x<.28 || point.x>.53 || point.y<.09 || point.y>.91){
+      startBeltPlacement("請點選靠海、露出水面的泥灘，並與地圖邊緣留一些空間。",true);
+      return;
+    }
     beltStart=point;
-    beltCursor={x:.77,y:point.y};
-    beltMapMessage("已選起點。現在點選近陸紅樹林作為終點。");
+    beltCursor={x:.87,y:point.y};
+    beltMapMessage("第二步：選擇近陸終點","在地圖右側點選近陸林緣，讓樣帶橫跨泥灘。");
     renderBeltPlacement();
     return;
   }
@@ -834,8 +845,8 @@ function pickBeltPoint(point){
   const dx=point.x-beltStart.x,dy=point.y-beltStart.y;
   let error="";
   if(dx<=0 || Math.abs(dy)>dx*.65)error="樣帶須由近海走向近陸，橫跨海岸。請重新選擇起點和終點。";
-  else if(beltStart.x<.22 || beltStart.x>.43 || point.x<.66)error="請把起點放在近海露出的泥灘上，終點放在近陸紅樹林內，再試一次。";
-  else if(dx<.44 || [beltStart,point].some(p=>p.y<.09 || p.y>.91 || p.x>.95))error="請拉開兩點的距離，並與地圖邊緣留一些空間，再試一次。";
+  else if(point.x<.80)error="終點應在地圖右側的近陸林緣。請重新選擇起點和終點。";
+  else if(dx<.41 || point.y<.09 || point.y>.91 || point.x>.95)error="請拉開兩點的距離，並與地圖邊緣留一些空間，再試一次。";
   if(error){
     startBeltPlacement(error,true);
     return;
@@ -843,7 +854,7 @@ function pickBeltPoint(point){
 
   beltEnd=point;
   beltIndex=0;
-  beltMapMessage("樣帶已佈置。樣線標示 30 米，點選方框觀察及記錄樣方。");
+  beltMapMessage("第三步：點選樣方並記錄","30 米樣帶已佈置。點一下地圖上的方框，觀察並記錄框內的生物。");
   renderTransect();
   $("trStations").firstElementChild.focus({preventScroll:true});
 }

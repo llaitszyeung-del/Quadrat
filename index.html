@@ -794,8 +794,10 @@ function renderBeltKite(){
   }
   major.push("M0 0H"+span,"M0 "+height+"H"+span);
 
-  beltTaxa.forEach((taxon,kind)=>{
-    const name=element("div","kiteTaxon",t(taxon.name));
+  // Display the simulated seaward-to-landward gradient while keeping record indices.
+  const shoreToLand=[0,3,4,1,2,5];
+  for(const kind of shoreToLand){
+    const name=element("div","kiteTaxon",t(beltTaxa[kind].name));
     const row=element("div","kiteRow");
     row.style.setProperty("--kite-color",palette[kind]);
     const svg=kiteSvg("svg",{viewBox:"0 0 "+span+" "+height,preserveAspectRatio:"none"});
@@ -828,7 +830,7 @@ function renderBeltKite(){
     drawRun();
     row.prepend(svg);
     chart.append(name,row);
-  });
+  }
 
   const axis=element("div","kiteAxis");
   beltDistances.forEach((distance,i)=>{

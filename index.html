@@ -261,7 +261,7 @@ html[lang="en-GB"] .kiteTaxon{overflow-wrap:anywhere}
   </section>
 
   <details id="trPrevious" class="card beltCard" hidden>
-    <summary>查看以往的樣線紀錄</summary>
+    <summary>查看以往的樣帶及樣線紀錄</summary>
     <div id="trPrevContent" class="beltArchive"></div>
   </details>
 </section>
@@ -656,7 +656,8 @@ function renderGuide(){
 readHistory();renderGuide();render();fit();if(sampleForZone())focusX(scenePosition(sampleForZone()).x);
 window.addEventListener("resize",fit);
 
-const beltKey="hk-mangrove-belt-transect.v2";
+const beltKey="hk-mangrove-belt-transect.v3";
+const beltPreviousKey="hk-mangrove-belt-transect.v2";
 const beltLegacyKey="hk-mangrove-belt-transect.v1";
 const beltLength=30;
 const beltDistances=[0,5,10,15,20,25,30];
@@ -668,12 +669,12 @@ const beltTaxa=[...species,
 const beltImages=[...assets.species,...assets.transectExtras];
 // Simulated counts in the order of the field guide, from seaward to landward.
 const beltAbundance=[
-  [5,1,0,5,1,0],
+  [5,1,0,5,0,0],
   [4,2,0,4,1,0],
   [3,2,0,2,4,0],
   [2,4,2,1,4,0],
-  [1,3,4,0,2,2],
-  [0,2,5,0,1,4],
+  [0,3,4,0,2,2],
+  [0,2,5,0,0,4],
   [0,1,5,0,0,5]
 ];
 const beltCells=[7,26,16,0,32,22,5,9,31,12,34,19,3,28,24,11,1,29,8,21,14,33,4,18,23,35];
@@ -683,14 +684,13 @@ let beltDrafts=emptyBeltRecords();
 let beltIndex=0;
 let beltStorageSynced=true;
 
-function readBeltRecords(){
-  const current=localStorage.getItem(beltKey);
-  const raw=current??localStorage.getItem(beltLegacyKey);
+function readBeltRecords(key=beltKey){
+  const raw=localStorage.getItem(key);
   let data;
   try{data=JSON.parse(raw);}catch{return emptyBeltRecords();}
   if(!Array.isArray(data))return emptyBeltRecords();
-  // The prior survey stored only the five positions between the endpoints.
-  if(current===null)data=[null,...data.slice(0,5),null];
+  // The first belt survey stored only the five positions between the endpoints.
+  if(key===beltLegacyKey)data=[null,...data.slice(0,5),null];
   return beltDistances.map((_,i)=>{
     const row=data[i];
     return Array.isArray(row) && row.length===beltTaxa.length &&
@@ -841,7 +841,7 @@ function renderBeltKite(){
   chart.append(axis,element("div","kiteAxisLabel",t("距離近海起點（米）")));
 }
 
-function renderBeltResults(){
+function buildBeltResultsTable(records){
   const table=element("table","beltTable");
   table.setAttribute("aria-label",t("七個樣方的生物個體數"));
   const head=table.createTHead().insertRow();
@@ -856,13 +856,16 @@ function renderBeltResults(){
     const label=element("th","",t(taxon.name));
     label.scope="row";
     row.append(label);
-    for(const record of beltRecords){
+    for(const record of records){
       const cell=row.insertCell();
       cell.textContent=record?record[kind]:"—";
       if(!record)cell.className="pending";
     }
   });
-  $("trMatrix").replaceChildren(table);
+  return table;
+}
+function renderBeltResults(){
+  $("trMatrix").replaceChildren(buildBeltResultsTable(beltRecords));
   renderBeltKite();
 }
 let beltFeedbackCopy;
@@ -906,10 +909,15 @@ function saveBeltPlot(event){
   event.preventDefault();
   const inputs=Array.from($("trInputs").querySelectorAll("input"));
   const counts=inputs.map(input=>input.value===""?0:input.valueAsNumber);
-  const invalid=inputs.findIndex((input,i)=>!input.validity.valid||!Number.isSafeInteger(counts[i]));
+  const expected=beltAbundance[beltIndex];
+  const errors=counts.map((count,i)=>{
+    if(!inputs[i].validity.valid||!Number.isSafeInteger(count)||count<0)return "請為「{0}」填寫 0 或正整數。";
+    return (count>0)===(expected[i]>0)?"":"請再觀察樣方，核對「{0}」的數量。";
+  });
+  const invalid=errors.findIndex(Boolean);
   if(invalid!==-1){
     inputs[invalid].setAttribute("aria-invalid","true");
-    beltFeedback(()=>t("請為「{0}」填寫 0 或正整數。",t(beltTaxa[invalid].name)),true);
+    beltFeedback(()=>t(errors[invalid],t(beltTaxa[invalid].name)),true);
     inputs[invalid].focus();
     return;
   }
@@ -920,9 +928,20 @@ function saveBeltPlot(event){
   const distance=beltDistances[beltIndex];
   beltFeedback(()=>t("已儲存 {0} 米樣方。頁面下方的紀錄已更新。",distance));
 }
-function showLineTransectArchive(){
+function renderTransectArchive(){
   $("trPrevContent").replaceChildren();
   $("trPrevious").hidden=true;
+  // Keep records collected with the previous simulated distributions available.
+  try{
+    const key=localStorage.getItem(beltPreviousKey)===null?beltLegacyKey:beltPreviousKey;
+    const records=readBeltRecords(key);
+    if(records.some(Boolean)){
+      const table=buildBeltResultsTable(records);
+      table.createCaption().textContent=t("舊版 30 米樣帶的個體數紀錄");
+      $("trPrevContent").append(table);
+      $("trPrevious").hidden=false;
+    }
+  }catch{}
   // The old observations measured contact with a tape and cannot be used as quadrat counts.
   for(const [key,taxa,version] of [
     ["hk-mangrove-transect.presence.v2",beltTaxa,2],
@@ -1122,10 +1141,10 @@ refreshSurvey=()=>{
   if(beltFeedbackCopy)$("trFeedback").textContent=beltFeedbackCopy();
   if($("persist").textContent)warnStorage();
   if(saveStatusCopy)$("saveStatus").textContent=saveStatusCopy();
-  showLineTransectArchive();
+  renderTransectArchive();
   fit();
 };
-showLineTransectArchive();
+renderTransectArchive();
 window.addEventListener("storage",event=>{
   if(!beltStorageSynced || (event.key!==beltKey && event.key!==null))return;
   try{beltRecords=readBeltRecords();}catch{return;}
